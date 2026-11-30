@@ -19,7 +19,7 @@ const IMG = {
 const DEFAULTS = {
     collected: 0,
     gifts: 0,
-    goal: 279,
+    goal: 479,
     updated: "2026-11-30",
     stepsDone: 2,
     // PayPal.Me at its final address: paypal.me redirects twice, and only this address opens the PayPal app on phones.
@@ -54,7 +54,7 @@ const LENA_T = {
     en: {
         kicker: "Fundraiser, open until 13 December",
         title: "A battery for Lena's workshop in Odesa",
-        lead: "The power cuts are back in Odesa. I bought my friend Lena a battery for her jewellery workshop. It cost 479 €: she pays 200 €, and I am collecting the other 279 €.",
+        lead: "The power cuts are back in Odesa. I bought my friend Lena a battery for her jewellery workshop. It cost 479 €. I am collecting the full amount, so that she pays nothing.",
         of: (o) => "of " + o + " €",
         gifts: (n) => (n === 1 ? "1 gift so far" : n + " gifts so far"),
         updated: (d) => "updated on " + d,
@@ -76,11 +76,11 @@ const LENA_T = {
         hNumbers: "The numbers",
         rows: [
             ["The battery", "479 €"],
-            ["Lena pays", "200 €"],
-            ["I am collecting", "279 €"],
+            ["I am collecting", "479 €"],
+            ["Lena pays", "what is missing"],
             ["Shipping from Berlin to Odesa", "I pay it"],
         ],
-        rule: "If more than 279 € comes in, Lena pays less. The collection closes on Sunday 13 December. 28 people at 10 € cover it.",
+        rule: "Every gift lowers what Lena pays. At 479 €, she pays nothing. The collection closes on Sunday 13 December. 48 people at 10 € cover it.",
         hSteps: "Where the battery is",
         steps: [
             "26 November: bought.",
@@ -101,7 +101,7 @@ const LENA_T = {
     fr: {
         kicker: "Collecte ouverte jusqu'au 13 décembre",
         title: "Une batterie pour l'atelier de Lena à Odesa",
-        lead: "Les coupures de courant ont repris à Odesa. J'ai acheté à mon amie Lena une batterie pour son atelier de bijouterie. Elle a coûté 479 € : Lena en paie 200, et je collecte les 279 € qui restent.",
+        lead: "Les coupures de courant ont repris à Odesa. J'ai acheté à mon amie Lena une batterie pour son atelier de bijouterie. Elle a coûté 479 €. Je collecte la somme entière, pour que Lena ne paie rien.",
         of: (o) => "sur " + o + " €",
         gifts: (n) => (n === 1 ? "1 don reçu" : n + " dons reçus"),
         updated: (d) => "mis à jour le " + d,
@@ -123,11 +123,11 @@ const LENA_T = {
         hNumbers: "Les chiffres",
         rows: [
             ["La batterie", "479 €"],
-            ["Lena paie", "200 €"],
-            ["Je collecte", "279 €"],
+            ["Je collecte", "479 €"],
+            ["Lena paie", "ce qui manque"],
             ["Envoi de Berlin à Odesa", "à ma charge"],
         ],
-        rule: "Si la collecte dépasse 279 €, Lena paie moins. Elle se termine le dimanche 13 décembre. 28 personnes à 10 € suffisent.",
+        rule: "Chaque don réduit ce que Lena paie. À 479 €, elle ne paie rien. La collecte se termine le dimanche 13 décembre. 48 personnes à 10 € suffisent.",
         hSteps: "Où en est la batterie",
         steps: [
             "26 novembre : achetée.",
@@ -148,7 +148,7 @@ const LENA_T = {
     uk: {
         kicker: "Збір триває до 13 грудня",
         title: "Зарядна станція для майстерні Лени в Одесі",
-        lead: "В Одесі знову відключають світло. Я купив своїй подрузі Лені зарядну станцію для її ювелірної майстерні. Вона коштувала 479 €: Лена платить 200 €, а решту, 279 €, збираю я.",
+        lead: "В Одесі знову відключають світло. Я купив своїй подрузі Лені зарядну станцію для її ювелірної майстерні. Вона коштувала 479 €. Я збираю всю суму, щоб Лені не довелося нічого платити.",
         of: (o) => "із " + o + " €",
         gifts: (n) => "внесків: " + n,
         updated: (d) => "оновлено " + d,
@@ -170,11 +170,11 @@ const LENA_T = {
         hNumbers: "Цифри",
         rows: [
             ["Зарядна станція", "479 €"],
-            ["Платить Лена", "200 €"],
-            ["Я збираю", "279 €"],
+            ["Я збираю", "479 €"],
+            ["Платить Лена", "те, чого бракує"],
             ["Доставка з Берліна до Одеси", "оплачую я"],
         ],
-        rule: "Якщо надійде більше ніж 279 €, Лена заплатить менше. Збір триває до неділі, 13 грудня. Достатньо 28 людей по 10 €.",
+        rule: "Кожен внесок зменшує суму, яку платить Лена. Якщо зберемо 479 €, вона не платить нічого. Збір триває до неділі, 13 грудня. Достатньо 48 людей по 10 €.",
         hSteps: "Де зараз станція",
         steps: [
             "26 листопада: куплено.",
@@ -195,7 +195,7 @@ const LENA_T = {
     de: {
         kicker: "Sammlung, offen bis 13. Dezember",
         title: "Eine Batterie für Lenas Werkstatt in Odesa",
-        lead: "In Odesa fällt wieder der Strom aus. Ich habe meiner Freundin Lena eine Batterie für ihre Schmuckwerkstatt gekauft. Sie hat 479 € gekostet: Lena zahlt 200 €, die übrigen 279 € sammle ich.",
+        lead: "In Odesa fällt wieder der Strom aus. Ich habe meiner Freundin Lena eine Batterie für ihre Schmuckwerkstatt gekauft. Sie hat 479 € gekostet. Ich sammle den ganzen Betrag, damit sie nichts zahlen muss.",
         of: (o) => "von " + o + " €",
         gifts: (n) => (n === 1 ? "1 Beitrag bisher" : n + " Beiträge bisher"),
         updated: (d) => "Stand: " + d,
@@ -217,11 +217,11 @@ const LENA_T = {
         hNumbers: "Die Zahlen",
         rows: [
             ["Die Batterie", "479 €"],
-            ["Lena zahlt", "200 €"],
-            ["Ich sammle", "279 €"],
+            ["Ich sammle", "479 €"],
+            ["Lena zahlt", "was fehlt"],
             ["Versand von Berlin nach Odesa", "zahle ich"],
         ],
-        rule: "Kommt mehr als 279 € zusammen, zahlt Lena weniger. Die Sammlung endet am Sonntag, 13. Dezember. 28 Menschen mit je 10 € reichen.",
+        rule: "Jeder Beitrag senkt, was Lena zahlt. Bei 479 € zahlt sie nichts. Die Sammlung endet am Sonntag, 13. Dezember. 48 Menschen mit je 10 € reichen.",
         hSteps: "Wo die Batterie gerade ist",
         steps: [
             "26. November: gekauft.",

@@ -1,0 +1,476 @@
+import * as React from "react"
+import { forwardRef, type ComponentType } from "react"
+
+// Fundraiser page for Lena's battery: /lena, /fr/lena, /uk/lena, /de/lena.
+// The numbers come from status.json in the public repo LorenzoLabs/battery-for-lena,
+// so the counter changes without republishing the site. The values below are the
+// fallback shown before the file loads, or if it does not load.
+const h = React.createElement
+const DATA = "https://lorenzolabs.github.io/battery-for-lena/"
+// Images live in the Framer project (frame "Image library" on the /lena page keeps them referenced).
+const LENA_IMG = "https://framerusercontent.com/images/"
+const IMG = {
+    workshop: LENA_IMG + "gvSup1zrc63PsV3QepwdxXWHj0.jpg",
+    battery: LENA_IMG + "CTylo7SHhSprVAKCRioHkFtgpBc.webp",
+    atWork: LENA_IMG + "jDfpet7SV8DzmgdB6dlkq7qRdQ.jpg",
+}
+const DEFAULTS = {
+    collected: 0,
+    gifts: 0,
+    goal: 279,
+    updated: "2026-11-30",
+    stepsDone: 2,
+    paypal: "https://paypal.me/lorenzocarly1",
+    invoice: DATA + "invoice.png",
+    shipping: DATA + "shipping.png",
+}
+const LENA_CLOSE = Date.parse("2026-12-14T00:00:00+01:00")
+const LENA_PATHS = [
+    ["en", "English", "/lena"],
+    ["fr", "Français", "/fr/lena"],
+    ["uk", "Українська", "/uk/lena"],
+    ["de", "Deutsch", "/de/lena"],
+]
+const LENA_MONTHS = {
+    en: "January February March April May June July August September October November December",
+    fr: "janvier février mars avril mai juin juillet août septembre octobre novembre décembre",
+    de: "Januar Februar März April Mai Juni Juli August September Oktober November Dezember",
+    uk: "січня лютого березня квітня травня червня липня серпня вересня жовтня листопада грудня",
+}
+function lenaDate(lang, iso) {
+    const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(iso || "")
+    if (!m) return ""
+    const day = Number(m[3])
+    const month = LENA_MONTHS[lang].split(" ")[Number(m[2]) - 1]
+    if (lang === "de") return day + ". " + month + " " + m[1]
+    if (lang === "uk") return day + " " + month + " " + m[1] + " року"
+    return day + " " + month + " " + m[1]
+}
+
+const LENA_T = {
+    en: {
+        kicker: "Fundraiser, open until 13 December",
+        title: "A battery for Lena's workshop in Odesa",
+        lead: "The power cuts are back in Odesa. I bought my friend Lena a battery for her jewellery workshop, and I am collecting 279 € to pay part of it back.",
+        of: (o) => "of " + o + " €",
+        gifts: (n) => (n === 1 ? "1 gift so far" : n + " gifts so far"),
+        updated: (d) => "updated on " + d,
+        give10: "Give 10 € on PayPal",
+        give: "Another amount",
+        note: "A gift between people, with no tax receipt. If PayPal asks, choose \"friends and family\".",
+        reached: "The amount is reached. Thank you.",
+        closed: "The collection closed on 13 December. Thank you.",
+        altBattery: "A grey portable power station with two sockets and a small screen",
+        capBattery: "The battery: a BLUETTI Elite 100 V2 (1,024 Wh). It charges while the power is on and runs her tools during a cut.",
+        altWork: "Lena at her workbench, holding a rotary tool",
+        capWork: "Lena at work in her workshop, Odesa, June 2026.",
+        p1: "Lena is a friend. She makes jewellery by hand in Odesa, and she made my ring. I met her there in June 2026.",
+        p2: "Without electricity she cannot work. The battery is already bought, so it leaves for Odesa whatever this collection brings in.",
+        hNumbers: "The numbers",
+        rows: [
+            ["The battery", "479 €"],
+            ["Lena pays", "200 €"],
+            ["I am collecting", "279 €"],
+            ["Shipping from Berlin to Odesa", "I pay it"],
+        ],
+        rule: "If more than 279 € comes in, Lena pays less. The collection closes on Sunday 13 December, or as soon as the amount is reached. 28 people at 10 € cover it.",
+        hSteps: "Where the battery is",
+        steps: [
+            "26 November: bought.",
+            "28 November: shipped to me in Berlin.",
+            "Arrives in Berlin.",
+            "Leaves for Odesa with Nova Poshta.",
+            "Arrives at Lena's.",
+            "In use in the workshop, with a photo.",
+        ],
+        invoice: "Invoice",
+        shipping: "Shipping notice",
+        altWorkshop: "Lena sitting next to her workbench, in her jewellery workshop in Odesa",
+        capWorkshop: "Lena's workshop, Odesa, June 2026. The image comes from a 3D scan I made there.",
+        hWork: "Lena's work",
+        onInsta: "on Instagram",
+        foot: "Lorenzo Carly. Questions:",
+    },
+    fr: {
+        kicker: "Collecte ouverte jusqu'au 13 décembre",
+        title: "Une batterie pour l'atelier de Lena à Odesa",
+        lead: "Les coupures de courant ont repris à Odesa. J'ai acheté à mon amie Lena une batterie pour son atelier de bijouterie, et je collecte 279 € pour en rembourser une partie.",
+        of: (o) => "sur " + o + " €",
+        gifts: (n) => (n === 1 ? "1 don reçu" : n + " dons reçus"),
+        updated: (d) => "mis à jour le " + d,
+        give10: "Donner 10 € par PayPal",
+        give: "Un autre montant",
+        note: "Un don entre particuliers, sans reçu fiscal. Si PayPal vous le demande, choisissez « à un proche ».",
+        reached: "Le montant est atteint. Merci.",
+        closed: "La collecte s'est terminée le 13 décembre. Merci.",
+        altBattery: "Une station électrique portable grise, avec deux prises et un petit écran",
+        capBattery: "La batterie : une BLUETTI Elite 100 V2 (1 024 Wh). Elle se charge quand il y a du courant et fait tourner ses outils pendant une coupure.",
+        altWork: "Lena à son établi, un outil rotatif à la main",
+        capWork: "Lena au travail dans son atelier, Odesa, juin 2026.",
+        p1: "Lena est une amie. Elle fabrique des bijoux à la main à Odesa, et elle a fait ma bague. Je l'ai rencontrée là-bas en juin 2026.",
+        p2: "Sans électricité, elle ne peut pas travailler. La batterie est déjà achetée : elle partira pour Odesa quel que soit le résultat de la collecte.",
+        hNumbers: "Les chiffres",
+        rows: [
+            ["La batterie", "479 €"],
+            ["Lena paie", "200 €"],
+            ["Je collecte", "279 €"],
+            ["Envoi de Berlin à Odesa", "à ma charge"],
+        ],
+        rule: "Si la collecte dépasse 279 €, Lena paie moins. Elle se termine le dimanche 13 décembre, ou dès que le montant est atteint. 28 personnes à 10 € suffisent.",
+        hSteps: "Où en est la batterie",
+        steps: [
+            "26 novembre : achetée.",
+            "28 novembre : expédiée chez moi, à Berlin.",
+            "Arrivée à Berlin.",
+            "Départ pour Odesa avec Nova Poshta.",
+            "Arrivée chez Lena.",
+            "En service dans l'atelier, avec une photo.",
+        ],
+        invoice: "Facture",
+        shipping: "Avis d'expédition",
+        altWorkshop: "Lena assise près de son établi, dans son atelier de bijouterie à Odesa",
+        capWorkshop: "L'atelier de Lena, Odesa, juin 2026. L'image vient d'un scan 3D que j'ai fait sur place.",
+        hWork: "Le travail de Lena",
+        onInsta: "sur Instagram",
+        foot: "Lorenzo Carly. Questions :",
+    },
+    uk: {
+        kicker: "Збір триває до 13 грудня",
+        title: "Зарядна станція для майстерні Лени в Одесі",
+        lead: "В Одесі знову відключають світло. Я купив своїй подрузі Лені зарядну станцію для її ювелірної майстерні і збираю 279 €, щоб покрити частину її вартості.",
+        of: (o) => "із " + o + " €",
+        gifts: (n) => "внесків: " + n,
+        updated: (d) => "оновлено " + d,
+        give10: "Переказати 10 € через PayPal",
+        give: "Інша сума",
+        note: "Це подарунок між людьми, без податкової квитанції. Якщо PayPal запитає, оберіть «друзям і родині».",
+        reached: "Суму зібрано. Дякую.",
+        closed: "Збір завершено 13 грудня. Дякую.",
+        altBattery: "Сіра портативна зарядна станція з двома розетками та невеликим екраном",
+        capBattery: "Зарядна станція BLUETTI Elite 100 V2 (1024 Вт·год). Вона заряджається, коли є світло, і живить інструменти під час відключень.",
+        altWork: "Лена за робочим столом з бормашиною в руках",
+        capWork: "Лена за роботою у своїй майстерні, Одеса, червень 2026 року.",
+        p1: "Ми з Леною друзі. Вона вручну робить прикраси в Одесі, і саме вона зробила мою каблучку. Я познайомився з нею там у червні 2026 року.",
+        p2: "Без електрики вона не може працювати. Станцію вже куплено, тож вона поїде до Одеси незалежно від того, скільки вдасться зібрати.",
+        hNumbers: "Цифри",
+        rows: [
+            ["Зарядна станція", "479 €"],
+            ["Платить Лена", "200 €"],
+            ["Я збираю", "279 €"],
+            ["Доставка з Берліна до Одеси", "оплачую я"],
+        ],
+        rule: "Якщо надійде більше ніж 279 €, Лена заплатить менше. Збір триває до неділі, 13 грудня, або доки не набереться потрібна сума. Достатньо 28 людей по 10 €.",
+        hSteps: "Де зараз станція",
+        steps: [
+            "26 листопада: куплено.",
+            "28 листопада: відправлено мені до Берліна.",
+            "Прибуття до Берліна.",
+            "Відправлення до Одеси Новою поштою.",
+            "Прибуття до Лени.",
+            "Працює в майстерні, з фото.",
+        ],
+        invoice: "Рахунок",
+        shipping: "Повідомлення про відправлення",
+        altWorkshop: "Лена сидить біля робочого столу у своїй ювелірній майстерні в Одесі",
+        capWorkshop: "Майстерня Лени, Одеса, червень 2026 року. Це зображення з 3D-скану, який я там зробив.",
+        hWork: "Роботи Лени",
+        onInsta: "в Instagram",
+        foot: "Лоренцо Карлі. Запитання:",
+    },
+    de: {
+        kicker: "Sammlung, offen bis 13. Dezember",
+        title: "Eine Batterie für Lenas Werkstatt in Odesa",
+        lead: "In Odesa fällt wieder der Strom aus. Ich habe meiner Freundin Lena eine Batterie für ihre Schmuckwerkstatt gekauft und sammle 279 €, um einen Teil davon zu decken.",
+        of: (o) => "von " + o + " €",
+        gifts: (n) => (n === 1 ? "1 Beitrag bisher" : n + " Beiträge bisher"),
+        updated: (d) => "Stand: " + d,
+        give10: "10 € mit PayPal geben",
+        give: "Anderer Betrag",
+        note: "Ein Geschenk unter Privatpersonen, ohne Spendenquittung. Falls PayPal fragt: „Freunde und Familie“ wählen.",
+        reached: "Der Betrag ist erreicht. Danke.",
+        closed: "Die Sammlung endete am 13. Dezember. Danke.",
+        altBattery: "Eine graue tragbare Powerstation mit zwei Steckdosen und einem kleinen Display",
+        capBattery: "Die Batterie: eine BLUETTI Elite 100 V2 (1.024 Wh). Sie lädt, solange Strom da ist, und versorgt ihre Werkzeuge bei einem Ausfall.",
+        altWork: "Lena an ihrer Werkbank, ein Rotationswerkzeug in der Hand",
+        capWork: "Lena bei der Arbeit in ihrer Werkstatt, Odesa, Juni 2026.",
+        p1: "Lena ist eine Freundin. Sie fertigt in Odesa Schmuck von Hand und hat meinen Ring gemacht. Ich habe sie dort im Juni 2026 kennengelernt.",
+        p2: "Ohne Strom kann sie nicht arbeiten. Die Batterie ist schon gekauft und geht nach Odesa, egal wie viel zusammenkommt.",
+        hNumbers: "Die Zahlen",
+        rows: [
+            ["Die Batterie", "479 €"],
+            ["Lena zahlt", "200 €"],
+            ["Ich sammle", "279 €"],
+            ["Versand von Berlin nach Odesa", "zahle ich"],
+        ],
+        rule: "Kommt mehr als 279 € zusammen, zahlt Lena weniger. Die Sammlung endet am Sonntag, 13. Dezember, oder sobald der Betrag erreicht ist. 28 Menschen mit je 10 € reichen.",
+        hSteps: "Wo die Batterie gerade ist",
+        steps: [
+            "26. November: gekauft.",
+            "28. November: an mich nach Berlin verschickt.",
+            "Ankunft in Berlin.",
+            "Versand nach Odesa mit Nova Poshta.",
+            "Ankunft bei Lena.",
+            "In der Werkstatt in Gebrauch, mit Foto.",
+        ],
+        invoice: "Rechnung",
+        shipping: "Versandbestätigung",
+        altWorkshop: "Lena sitzt neben ihrer Werkbank in ihrer Schmuckwerkstatt in Odesa",
+        capWorkshop: "Lenas Werkstatt, Odesa, Juni 2026. Das Bild stammt aus einem 3D-Scan, den ich dort gemacht habe.",
+        hWork: "Lenas Arbeit",
+        onInsta: "auf Instagram",
+        foot: "Lorenzo Carly. Fragen:",
+    },
+}
+
+// Poppins and Satoshi have no Cyrillic: the Ukrainian page uses Inter, which the site already loads with Cyrillic.
+const LENA_CSS = `
+.lena{--c:#FAF5EA;--o:#FF6200;--line:rgba(250,245,234,.14);--hf:Poppins,"Helvetica Neue",Arial,sans-serif;--bf:Satoshi,Inter,"Helvetica Neue",Arial,sans-serif;--ht:-.045em;width:100%;color:var(--c);background:#000;font-family:var(--bf);box-sizing:border-box;text-align:left}
+.lena[lang=uk]{--hf:Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;--bf:Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;--ht:-.035em}
+.lena *{box-sizing:border-box}
+.lena a{color:inherit}
+.lena-hero{position:relative;min-height:min(88vh,860px);display:flex;align-items:stretch;overflow:hidden}
+.lena-hero>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:38% 50%}
+.lena-hero::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.66) 0%,rgba(0,0,0,.14) 28%,rgba(0,0,0,.58) 56%,rgba(0,0,0,.94) 84%,#000 100%)}
+.lena-hero-in{position:relative;z-index:1;width:100%;max-width:1200px;margin:0 auto;padding:104px clamp(20px,4.4vw,50px) 30px;display:flex;flex-direction:column;justify-content:flex-end;text-shadow:0 1px 18px rgba(0,0,0,.55)}
+.lena-langs{display:flex;flex-wrap:wrap;gap:6px 20px;font-size:13px;letter-spacing:.04em;margin:0 0 auto;padding-bottom:48px}
+.lena-langs a{opacity:.85;text-decoration:none}
+.lena-langs a:hover{opacity:1;text-decoration:underline}
+.lena-langs strong{font-weight:500;color:var(--o)}
+.lena-kicker{font-size:13px;font-weight:500;letter-spacing:.12em;text-transform:uppercase;opacity:.85;margin:0 0 14px}
+.lena h1{font-family:var(--hf);font-weight:400;font-size:clamp(40px,7vw,92px);line-height:1;letter-spacing:var(--ht);margin:0;max-width:11.5em;text-wrap:balance}
+.lena-lead{font-size:clamp(18px,1.7vw,22px);line-height:1.45;max-width:35em;margin:22px 0 0}
+.lena-credit{font-size:12px;line-height:1.4;opacity:.6;margin:16px 0 0}
+.lena-wrap{max-width:1200px;margin:0 auto;padding:22px clamp(20px,4.4vw,50px) 90px}
+.lena-top{display:grid;grid-template-columns:1fr;gap:20px}
+.lena-card{background:#141414;border:1px solid var(--line);border-radius:24px;padding:clamp(22px,3vw,38px);display:flex;flex-direction:column;justify-content:center}
+.lena-amount{font-family:var(--hf);font-size:clamp(68px,9vw,116px);line-height:.9;letter-spacing:-.05em;margin:0;display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 14px}
+.lena-amount small{font-family:var(--bf);font-size:clamp(17px,1.6vw,21px);line-height:1.2;letter-spacing:0;opacity:.6;white-space:nowrap}
+.lena-bar{height:10px;border-radius:99px;background:rgba(250,245,234,.14);margin:24px 0 12px;overflow:hidden}
+.lena-bar i{display:block;height:100%;min-width:10px;border-radius:99px;background:var(--o);transition:width .8s ease}
+.lena-meta{font-size:14px;line-height:1.4;opacity:.6;margin:0 0 26px}
+.lena-btns{display:flex;flex-wrap:wrap;gap:12px}
+.lena-btn{display:inline-flex;align-items:center;justify-content:center;text-align:center;padding:17px 28px;border-radius:999px;font-weight:700;font-size:17px;line-height:1.15;text-decoration:none;background:var(--o);color:#000!important;border:1px solid var(--o);transition:transform .15s ease,background .15s ease}
+.lena-btn:hover{transform:translateY(-1px);background:#ff7d2b}
+.lena-btn.alt{background:transparent;color:var(--c)!important;border-color:rgba(250,245,234,.4)}
+.lena-btn.alt:hover{background:rgba(250,245,234,.08)}
+.lena-state{font-size:17px;line-height:1.4;margin:0 0 18px}
+.lena-note{font-size:13px;line-height:1.5;opacity:.6;margin:18px 0 0}
+.lena figure{margin:0}
+.lena figcaption{font-size:14px;line-height:1.5;opacity:.7}
+.lena-battery{border-radius:24px;border:1px solid var(--line);background:radial-gradient(120% 90% at 50% 32%,#2b2b2b 0%,#0e0e0e 72%);padding:clamp(22px,3vw,38px);display:flex;flex-direction:column;justify-content:space-between;gap:22px}
+.lena-battery img{display:block;width:min(100%,430px);height:auto;margin:6px auto 0;filter:drop-shadow(0 28px 34px rgba(0,0,0,.65))}
+.lena-story{display:grid;grid-template-columns:1fr;gap:30px;margin:clamp(60px,9vw,120px) 0;align-items:center}
+.lena-portrait img{display:block;width:100%;max-width:300px;height:auto;border-radius:18px;margin:0 0 12px}
+.lena-big{font-family:var(--hf);font-size:clamp(25px,3.1vw,42px);line-height:1.17;letter-spacing:calc(var(--ht) * .7);margin:0 0 .75em;text-wrap:pretty}
+.lena-big+.lena-big{opacity:.62;margin-bottom:0}
+.lena-cols{display:grid;grid-template-columns:1fr;gap:54px}
+.lena h2{font-family:var(--bf);font-size:13px;font-weight:500;letter-spacing:.12em;text-transform:uppercase;opacity:.6;margin:0 0 12px}
+.lena-row{display:flex;justify-content:space-between;align-items:baseline;gap:20px;padding:15px 0;border-bottom:1px solid var(--line);font-size:19px;line-height:1.3}
+.lena-row b{font-weight:500;white-space:nowrap}
+.lena-row.key{color:var(--o);border-bottom-color:var(--o)}
+.lena-rule{font-size:16px;line-height:1.55;opacity:.75;margin:18px 0 0}
+.lena-steps{list-style:none;margin:6px 0 0;padding:0}
+.lena-steps li{position:relative;padding:0 0 22px 30px;font-size:19px;line-height:1.35}
+.lena-steps li::before{content:"";position:absolute;left:0;top:.36em;width:11px;height:11px;border-radius:50%;border:1.5px solid rgba(250,245,234,.5)}
+.lena-steps li::after{content:"";position:absolute;left:5px;top:calc(.36em + 17px);bottom:-.1em;width:1px;background:rgba(250,245,234,.2)}
+.lena-steps li:last-child{padding-bottom:0}
+.lena-steps li:last-child::after{display:none}
+.lena-steps li.done::before{background:var(--o);border-color:var(--o)}
+.lena-steps li.todo{opacity:.5}
+.lena-steps a{margin-left:8px;font-size:15px;text-underline-offset:3px;white-space:nowrap}
+.lena-end{margin-top:clamp(60px,9vw,120px);padding-top:30px;border-top:1px solid var(--line)}
+.lena-insta{font-family:var(--hf);font-size:clamp(30px,5.4vw,68px);letter-spacing:var(--ht);line-height:1.05;text-decoration:none;display:inline-block}
+.lena-insta span{color:var(--o)}
+.lena-insta small{font-family:var(--bf);font-size:clamp(15px,1.5vw,19px);letter-spacing:0;opacity:.6;margin-left:12px;white-space:nowrap}
+.lena-foot{font-size:14px;line-height:1.5;opacity:.6;margin:34px 0 0}
+@media(max-width:560px){.lena-btn{flex:1 1 100%}.lena-hero{min-height:82vh}.lena-row,.lena-steps li{font-size:17px}}
+@media(min-width:760px){.lena-story{grid-template-columns:minmax(210px,300px) 1fr;gap:clamp(34px,6vw,96px)}}
+@media(min-width:900px){.lena-top{grid-template-columns:1.08fr .92fr;gap:24px}.lena-cols{grid-template-columns:1fr 1fr;gap:clamp(44px,7vw,100px)}}
+`
+
+function lenaSafe(url, prefixes, fallback) {
+    return typeof url === "string" && prefixes.some((p) => url.startsWith(p))
+        ? url
+        : fallback
+}
+
+function LenaPage({ lang }) {
+    const t = LENA_T[lang] || LENA_T.en
+    const [d, setD] = React.useState(DEFAULTS)
+    const [closed, setClosed] = React.useState(false)
+    React.useEffect(() => {
+        setClosed(Date.now() >= LENA_CLOSE)
+        let alive = true
+        fetch(DATA + "status.json")
+            .then((r) => (r.ok ? r.json() : null))
+            .then((j) => {
+                if (!alive || !j || typeof j.collected !== "number") return
+                setD({
+                    collected: Math.max(0, j.collected),
+                    gifts: typeof j.gifts === "number" ? j.gifts : 0,
+                    goal: j.goal > 0 ? j.goal : DEFAULTS.goal,
+                    updated: typeof j.updated === "string" ? j.updated : DEFAULTS.updated,
+                    stepsDone: typeof j.stepsDone === "number" ? j.stepsDone : DEFAULTS.stepsDone,
+                    paypal: lenaSafe(j.paypal, ["https://paypal.me/", "https://www.paypal.com/"], DEFAULTS.paypal),
+                    invoice: lenaSafe(j.invoice, [DATA], ""),
+                    shipping: lenaSafe(j.shipping, [DATA], ""),
+                })
+            })
+            .catch(() => {})
+        return () => {
+            alive = false
+        }
+    }, [])
+
+    const pct = Math.min(100, Math.round((1000 * d.collected) / d.goal) / 10)
+    const amount = Math.round(d.collected) + " €"
+    const meta = [t.updated(lenaDate(lang, d.updated))]
+    if (d.gifts > 0) meta.push(t.gifts(d.gifts))
+    const proof = [
+        d.invoice ? [d.invoice, t.invoice] : null,
+        d.shipping ? [d.shipping, t.shipping] : null,
+    ]
+
+    return h(
+        "section",
+        { className: "lena", lang },
+        h("style", { dangerouslySetInnerHTML: { __html: LENA_CSS } }),
+        h(
+            "header",
+            { className: "lena-hero" },
+            h("img", { src: IMG.workshop, alt: t.altWorkshop, fetchpriority: "high" }),
+            h(
+                "div",
+                { className: "lena-hero-in" },
+                h(
+                    "nav",
+                    { className: "lena-langs", "aria-label": "Language" },
+                    LENA_PATHS.map(([code, name, path]) =>
+                        code === lang
+                            ? h("strong", { key: code, "aria-current": "page" }, name)
+                            : h("a", { key: code, href: path, lang: code, hrefLang: code }, name)
+                    )
+                ),
+                h("p", { className: "lena-kicker" }, t.kicker),
+                h("h1", null, t.title),
+                h("p", { className: "lena-lead" }, t.lead),
+                h("p", { className: "lena-credit" }, t.capWorkshop)
+            )
+        ),
+        h(
+            "div",
+            { className: "lena-wrap" },
+            h(
+                "div",
+                { className: "lena-top" },
+                h(
+                    "div",
+                    { className: "lena-card" },
+                    h("p", { className: "lena-amount" }, amount, h("small", null, t.of(d.goal))),
+                    h(
+                        "div",
+                        { className: "lena-bar", role: "img", "aria-label": amount + " " + t.of(d.goal) },
+                        h("i", { style: { width: pct + "%" } })
+                    ),
+                    h("p", { className: "lena-meta" }, meta.join(", ")),
+                    closed
+                        ? h("p", { className: "lena-state" }, t.closed)
+                        : h(
+                              React.Fragment,
+                              null,
+                              d.collected >= d.goal ? h("p", { className: "lena-state" }, t.reached) : null,
+                              h(
+                                  "div",
+                                  { className: "lena-btns" },
+                                  h("a", { className: "lena-btn", href: d.paypal + "/10EUR", target: "_blank", rel: "noopener" }, t.give10),
+                                  h("a", { className: "lena-btn alt", href: d.paypal, target: "_blank", rel: "noopener" }, t.give)
+                              ),
+                              h("p", { className: "lena-note" }, t.note)
+                          )
+                ),
+                h(
+                    "figure",
+                    { className: "lena-battery" },
+                    h("img", { src: IMG.battery, alt: t.altBattery, width: 1100, height: 847 }),
+                    h("figcaption", null, t.capBattery)
+                )
+            ),
+            h(
+                "div",
+                { className: "lena-story" },
+                h(
+                    "figure",
+                    { className: "lena-portrait" },
+                    h("img", { src: IMG.atWork, alt: t.altWork, width: 360, height: 640, loading: "lazy" }),
+                    h("figcaption", null, t.capWork)
+                ),
+                h("div", null, h("p", { className: "lena-big" }, t.p1), h("p", { className: "lena-big" }, t.p2))
+            ),
+            h(
+                "div",
+                { className: "lena-cols" },
+                h(
+                    "div",
+                    null,
+                    h("h2", null, t.hNumbers),
+                    t.rows.map(([label, value], i) =>
+                        h("div", { key: label, className: i === 2 ? "lena-row key" : "lena-row" }, h("span", null, label), h("b", null, value))
+                    ),
+                    h("p", { className: "lena-rule" }, t.rule)
+                ),
+                h(
+                    "div",
+                    null,
+                    h("h2", null, t.hSteps),
+                    h(
+                        "ol",
+                        { className: "lena-steps" },
+                        t.steps.map((text, i) =>
+                            h(
+                                "li",
+                                { key: i, className: i < d.stepsDone ? "done" : "todo" },
+                                text,
+                                proof[i] ? h("a", { href: proof[i][0], target: "_blank", rel: "noopener" }, proof[i][1]) : null
+                            )
+                        )
+                    )
+                )
+            ),
+            h(
+                "div",
+                { className: "lena-end" },
+                h("h2", null, t.hWork),
+                h(
+                    "a",
+                    { className: "lena-insta", href: "https://www.instagram.com/temple.of.metal/", target: "_blank", rel: "noopener" },
+                    h("span", null, "@"),
+                    "temple.of.metal",
+                    h("small", null, t.onInsta)
+                ),
+                h(
+                    "p",
+                    { className: "lena-foot" },
+                    t.foot + " ",
+                    h("a", { href: "https://www.instagram.com/lo_rnzo/", target: "_blank", rel: "noopener" }, "@lo_rnzo"),
+                    " " + t.onInsta + "."
+                )
+            )
+        )
+    )
+}
+
+function lenaWrap(lang, props, ref) {
+    return h("div", { ref, style: { ...props.style, height: "auto" } }, h(LenaPage, { lang }))
+}
+export function withLenaPage(Component): ComponentType {
+    return forwardRef((props: any, ref) => lenaWrap("en", props, ref))
+}
+export function withLenaPageFR(Component): ComponentType {
+    return forwardRef((props: any, ref) => lenaWrap("fr", props, ref))
+}
+export function withLenaPageUK(Component): ComponentType {
+    return forwardRef((props: any, ref) => lenaWrap("uk", props, ref))
+}
+export function withLenaPageDE(Component): ComponentType {
+    return forwardRef((props: any, ref) => lenaWrap("de", props, ref))
+}

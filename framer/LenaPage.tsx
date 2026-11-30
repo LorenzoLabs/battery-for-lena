@@ -14,6 +14,7 @@ const IMG = {
     workshop: LENA_IMG + "gvSup1zrc63PsV3QepwdxXWHj0.jpg",
     battery: LENA_IMG + "CTylo7SHhSprVAKCRioHkFtgpBc.webp",
     atWork: LENA_IMG + "jDfpet7SV8DzmgdB6dlkq7qRdQ.jpg",
+    ring: LENA_IMG + "unF7YDcZbfrjd54892vUOpRJhQ.webp",
 }
 const DEFAULTS = {
     collected: 0,
@@ -21,7 +22,8 @@ const DEFAULTS = {
     goal: 279,
     updated: "2026-11-30",
     stepsDone: 2,
-    paypal: "https://paypal.me/lorenzocarly1",
+    // PayPal.Me at its final address: paypal.me redirects twice, and only this address opens the PayPal app on phones.
+    paypal: "https://www.paypal.com/paypalme/lorenzocarly1",
     invoice: DATA + "invoice.png",
     shipping: DATA + "shipping.png",
 }
@@ -68,7 +70,9 @@ const LENA_T = {
         p1: "Lena is a friend. She makes jewellery by hand in Odesa, and she made my ring. I met her there in June 2026.",
         p2: "Without electricity she cannot work. The battery is already bought, so it leaves for Odesa whatever this collection brings in.",
         hDraw: "The draw",
-        draw: "Lena is giving away one of her rings. Everyone who gives, or shares my Instagram post, by Sunday 13 December is in the draw. I draw the name on 14 December.",
+        toMe: "PayPal sends the money to me, Lorenzo. I have already paid for the battery: your gift covers the part Lena cannot pay.",
+        altRing: "The ring Lena is giving away: an oval green stone in an openwork metal setting, on a rusty rock",
+        draw: "Lena is giving away this ring, which she made. Everyone who gives, or shares my Instagram post, by Sunday 13 December is in the draw. I draw the name on 14 December.",
         hNumbers: "The numbers",
         rows: [
             ["The battery", "479 €"],
@@ -113,7 +117,9 @@ const LENA_T = {
         p1: "Lena est une amie. Elle fabrique des bijoux à la main à Odesa, et elle a fait ma bague. Je l'ai rencontrée là-bas en juin 2026.",
         p2: "Sans électricité, elle ne peut pas travailler. La batterie est déjà achetée : elle partira pour Odesa quel que soit le résultat de la collecte.",
         hDraw: "Le tirage au sort",
-        draw: "Lena offre une de ses bagues. Toutes les personnes qui donnent, ou qui repartagent mon post Instagram, d'ici le dimanche 13 décembre participent au tirage. Je tire le nom au sort le 14 décembre.",
+        toMe: "L'argent arrive sur mon compte PayPal, à moi, Lorenzo. J'ai déjà payé la batterie : votre don couvre la part que Lena ne peut pas payer.",
+        altRing: "La bague offerte par Lena : une pierre verte ovale dans une monture ajourée, posée sur un rocher rouillé",
+        draw: "Lena offre cette bague, qu'elle a faite. Toutes les personnes qui donnent, ou qui repartagent mon post Instagram, d'ici le dimanche 13 décembre participent au tirage. Je tire le nom au sort le 14 décembre.",
         hNumbers: "Les chiffres",
         rows: [
             ["La batterie", "479 €"],
@@ -158,7 +164,9 @@ const LENA_T = {
         p1: "Ми з Леною друзі. Вона вручну робить прикраси в Одесі, і саме вона зробила мою каблучку. Я познайомився з нею там у червні 2026 року.",
         p2: "Без електрики вона не може працювати. Станцію вже куплено, тож вона поїде до Одеси незалежно від того, скільки вдасться зібрати.",
         hDraw: "Розіграш",
-        draw: "Лена дарує одну зі своїх каблучок. У розіграші беруть участь усі, хто до неділі, 13 грудня, зробить внесок або поширить мій допис в Instagram. Ім'я переможця я визначу 14 грудня.",
+        toMe: "Гроші надходять на мій PayPal, тобто мені, Лоренцо. Я вже заплатив за станцію: ваш внесок покриває частину, яку Лена не може оплатити.",
+        altRing: "Каблучка, яку дарує Лена: овальний зелений камінь в ажурній оправі на іржавому камені",
+        draw: "Лена дарує цю каблучку, яку зробила сама. У розіграші беруть участь усі, хто до неділі, 13 грудня, зробить внесок або поширить мій допис в Instagram. Ім'я переможця я визначу 14 грудня.",
         hNumbers: "Цифри",
         rows: [
             ["Зарядна станція", "479 €"],
@@ -203,7 +211,9 @@ const LENA_T = {
         p1: "Lena ist eine Freundin. Sie fertigt in Odesa Schmuck von Hand und hat meinen Ring gemacht. Ich habe sie dort im Juni 2026 kennengelernt.",
         p2: "Ohne Strom kann sie nicht arbeiten. Die Batterie ist schon gekauft und geht nach Odesa, egal wie viel zusammenkommt.",
         hDraw: "Die Verlosung",
-        draw: "Lena verlost einen ihrer Ringe. Wer bis Sonntag, 13. Dezember, etwas gibt oder meinen Instagram-Post teilt, nimmt teil. Am 14. Dezember ziehe ich den Namen.",
+        toMe: "Das Geld geht auf mein PayPal-Konto, also an mich, Lorenzo. Ich habe die Batterie schon bezahlt: Jeder Beitrag deckt den Teil, den Lena nicht zahlen kann.",
+        altRing: "Der Ring, den Lena verlost: ein ovaler grüner Stein in einer durchbrochenen Fassung, auf einem rostigen Felsen",
+        draw: "Lena verlost diesen Ring, den sie selbst gemacht hat. Wer bis Sonntag, 13. Dezember, etwas gibt oder meinen Instagram-Post teilt, nimmt teil. Am 14. Dezember ziehe ich den Namen.",
         hNumbers: "Die Zahlen",
         rows: [
             ["Die Batterie", "479 €"],
@@ -270,6 +280,10 @@ const LENA_CSS = `
 .lena-battery img{display:block;width:min(100%,430px);height:auto;margin:6px auto 0;filter:drop-shadow(0 28px 34px rgba(0,0,0,.65))}
 .lena-draw{margin-top:24px;border:1px solid rgba(255,98,0,.6);border-radius:24px;padding:clamp(22px,3vw,38px)}
 .lena .lena-draw h2{color:var(--o);opacity:1}
+.lena-draw{display:grid;grid-template-columns:1fr;gap:22px;align-items:center}
+.lena-draw img{display:block;width:100%;max-width:240px;height:auto;border-radius:16px}
+.lena-tome{font-size:15px;line-height:1.45;margin:-14px 0 22px;max-width:34em}
+@media(min-width:760px){.lena-draw{grid-template-columns:220px 1fr;gap:clamp(24px,4vw,48px)}}
 .lena-draw p{font-family:var(--hf);font-size:clamp(20px,2.2vw,28px);line-height:1.25;letter-spacing:calc(var(--ht) * .6);margin:0;max-width:34em;text-wrap:pretty}
 .lena-story{display:grid;grid-template-columns:1fr;gap:30px;margin:clamp(60px,9vw,120px) 0;align-items:center}
 .lena-portrait img{display:block;width:100%;max-width:300px;height:auto;border-radius:18px;margin:0 0 12px}
@@ -385,6 +399,7 @@ function LenaPage({ lang }) {
                         h("i", { style: { width: pct + "%" } })
                     ),
                     h("p", { className: "lena-meta" }, meta.join(", ")),
+                    h("p", { className: "lena-tome" }, t.toMe),
                     closed
                         ? h("p", { className: "lena-state" }, t.closed)
                         : h(
@@ -407,7 +422,12 @@ function LenaPage({ lang }) {
                     h("figcaption", null, t.capBattery)
                 )
             ),
-            h("div", { className: "lena-draw" }, h("h2", null, t.hDraw), h("p", null, t.draw)),
+            h(
+                "div",
+                { className: "lena-draw" },
+                h("img", { src: IMG.ring, alt: t.altRing, width: 800, height: 1000, loading: "lazy" }),
+                h("div", null, h("h2", null, t.hDraw), h("p", null, t.draw))
+            ),
             h(
                 "div",
                 { className: "lena-story" },

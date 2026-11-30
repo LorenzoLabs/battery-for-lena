@@ -24,6 +24,8 @@ const DEFAULTS = {
     stepsDone: 2,
     // PayPal.Me at its final address: paypal.me redirects twice, and only this address opens the PayPal app on phones.
     paypal: "https://www.paypal.com/paypalme/lorenzocarly1",
+    // Revolut.me, added on 30 Nov for people without PayPal.
+    revolut: "https://revolut.me/lorenzg850",
     invoice: DATA + "invoice.png",
     shipping: DATA + "shipping.png",
 }
@@ -60,6 +62,7 @@ const LENA_T = {
         updated: (d) => "updated on " + d,
         giveN: "Give {n} €",
         give: "Another amount",
+        revolut: "Give with Revolut",
         note: "A gift between people, with no tax receipt. If PayPal asks, choose \"friends and family\".",
         reached: "The amount is reached. Thank you.",
         closed: "The collection closed on 13 December. Thank you.",
@@ -70,7 +73,7 @@ const LENA_T = {
         p1: "Lena is a friend. She makes jewellery by hand in Odesa, and she made my ring. I met her there in June 2026.",
         p2: "Without electricity she cannot work. The battery is already bought, so it leaves for Odesa whatever this collection brings in.",
         hDraw: "The draw",
-        toMe: "PayPal sends the money to me, Lorenzo. I have already paid for the battery: your gift covers the part Lena cannot pay.",
+        toMe: "The money comes to me, Lorenzo, by PayPal or Revolut. I have already paid for the battery: your gift covers the part Lena cannot pay.",
         altRing: "The ring Lena is giving away: an oval green stone in an openwork metal setting, on a rusty rock",
         draw: "Lena is giving away this ring, which she made. Everyone who gives 10 € or more, or shares my Instagram post, by Sunday 13 December is in the draw. I draw the name on 14 December.",
         hNumbers: "The numbers",
@@ -107,6 +110,7 @@ const LENA_T = {
         updated: (d) => "mis à jour le " + d,
         giveN: "Donner {n} €",
         give: "Un autre montant",
+        revolut: "Donner par Revolut",
         note: "Un don entre particuliers, sans reçu fiscal. Si PayPal vous le demande, choisissez « à un proche ».",
         reached: "Le montant est atteint. Merci.",
         closed: "La collecte s'est terminée le 13 décembre. Merci.",
@@ -117,7 +121,7 @@ const LENA_T = {
         p1: "Lena est une amie. Elle fabrique des bijoux à la main à Odesa, et elle a fait ma bague. Je l'ai rencontrée là-bas en juin 2026.",
         p2: "Sans électricité, elle ne peut pas travailler. La batterie est déjà achetée : elle partira pour Odesa quel que soit le résultat de la collecte.",
         hDraw: "Le tirage au sort",
-        toMe: "L'argent arrive sur mon compte PayPal, à moi, Lorenzo. J'ai déjà payé la batterie : votre don couvre la part que Lena ne peut pas payer.",
+        toMe: "L'argent arrive chez moi, Lorenzo, par PayPal ou Revolut. J'ai déjà payé la batterie : votre don couvre la part que Lena ne peut pas payer.",
         altRing: "La bague offerte par Lena : une pierre verte ovale dans une monture ajourée, posée sur un rocher rouillé",
         draw: "Lena offre cette bague, qu'elle a faite. Toutes les personnes qui donnent 10 € ou plus, ou qui repartagent mon post Instagram, d'ici le dimanche 13 décembre participent au tirage. Je tire le nom au sort le 14 décembre.",
         hNumbers: "Les chiffres",
@@ -154,6 +158,7 @@ const LENA_T = {
         updated: (d) => "оновлено " + d,
         giveN: "Переказати {n} €",
         give: "Інша сума",
+        revolut: "Переказати через Revolut",
         note: "Це донат на мистецтво України, тобто без податкової квитанції. Якщо PayPal запитає, оберіть «друзям і родині».",
         reached: "Суму зібрано. Дякую.",
         closed: "Збір завершено 13 грудня. Дякую.",
@@ -164,7 +169,7 @@ const LENA_T = {
         p1: "Ми з Леною друзі. Вона вручну робить прикраси в Одесі, і саме вона зробила мою каблучку. Я познайомився з нею там у червні 2026 року.",
         p2: "Без електрики вона не може працювати. Станцію вже куплено, тож вона поїде до Одеси незалежно від того, скільки вдасться зібрати.",
         hDraw: "Розіграш",
-        toMe: "Гроші надходять на мій PayPal, тобто мені, Лоренцо. Я вже заплатив за станцію: ваш внесок покриває частину, яку Лена не може оплатити.",
+        toMe: "Гроші надходять мені, Лоренцо, через PayPal або Revolut. Я вже заплатив за станцію: ваш внесок покриває частину, яку Лена не може оплатити.",
         altRing: "Каблучка, яку дарує Лена: овальний зелений камінь в ажурній оправі, на іржавій скелі",
         draw: "Лена дарує цю каблучку, яку зробила сама. У розіграші беруть участь усі, хто до неділі, 13 грудня, зробить внесок від 10 € або поширить мій допис в Instagram. Переможця я визначу 14 грудня.",
         hNumbers: "Цифри",
@@ -201,6 +206,7 @@ const LENA_T = {
         updated: (d) => "Stand: " + d,
         giveN: "{n} € spenden",
         give: "Anderer Betrag",
+        revolut: "Mit Revolut spenden",
         note: "Ein Geschenk unter Privatpersonen, ohne Spendenquittung. Falls PayPal fragt: „Freunde und Familie“ wählen.",
         reached: "Der Betrag ist erreicht. Danke.",
         closed: "Die Spendenaktion endete am 13. Dezember. Danke.",
@@ -211,7 +217,7 @@ const LENA_T = {
         p1: "Lena ist eine Freundin. Sie fertigt in Odesa Schmuck von Hand und hat meinen Ring gemacht. Ich habe sie dort im Juni 2026 kennengelernt.",
         p2: "Ohne Strom kann sie nicht arbeiten. Die Batterie ist schon gekauft und geht nach Odesa, egal wie viel zusammenkommt.",
         hDraw: "Die Verlosung",
-        toMe: "Das Geld geht auf mein PayPal-Konto, also an mich, Lorenzo. Ich habe die Batterie schon bezahlt: Jeder Beitrag deckt den Teil, den Lena nicht zahlen kann.",
+        toMe: "Das Geld geht per PayPal oder Revolut an mich, Lorenzo. Ich habe die Batterie schon bezahlt: Jeder Beitrag deckt den Teil, den Lena nicht zahlen kann.",
         altRing: "Der Ring, den Lena verlost: ein ovaler grüner Stein in einer durchbrochenen Fassung, auf einem rostigen Felsen",
         draw: "Lena verlost diesen Ring, den sie selbst gemacht hat. Wer bis Sonntag, 13. Dezember, 10 € oder mehr spendet oder meinen Instagram-Post teilt, nimmt teil. Ausgelost wird am 14. Dezember.",
         hNumbers: "Die Zahlen",
@@ -338,6 +344,7 @@ function LenaPage({ lang }) {
                     updated: typeof j.updated === "string" ? j.updated : DEFAULTS.updated,
                     stepsDone: typeof j.stepsDone === "number" ? j.stepsDone : DEFAULTS.stepsDone,
                     paypal: lenaSafe(j.paypal, ["https://paypal.me/", "https://www.paypal.com/"], DEFAULTS.paypal),
+                    revolut: lenaSafe(j.revolut, ["https://revolut.me/"], DEFAULTS.revolut),
                     invoice: lenaSafe(j.invoice, [DATA], ""),
                     shipping: lenaSafe(j.shipping, [DATA], ""),
                 })
@@ -410,7 +417,8 @@ function LenaPage({ lang }) {
                                   "div",
                                   { className: "lena-btns" },
                                   ...[10, 20, 30].map((n) => h("a", { key: n, className: "lena-btn", href: d.paypal + "/" + n + "EUR", target: "_blank", rel: "noopener" }, t.giveN.replace("{n}", String(n)))),
-                                  h("a", { className: "lena-btn alt", href: d.paypal, target: "_blank", rel: "noopener" }, t.give)
+                                  h("a", { className: "lena-btn alt", href: d.paypal, target: "_blank", rel: "noopener" }, t.give),
+                                  d.revolut ? h("a", { className: "lena-btn alt", href: d.revolut, target: "_blank", rel: "noopener" }, t.revolut) : null
                               ),
                               h("p", { className: "lena-note" }, t.note)
                           )

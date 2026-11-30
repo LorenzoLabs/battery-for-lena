@@ -13,21 +13,44 @@
 <link rel="alternate" hreflang="uk" href="https://lorenzolabs.github.io/battery-for-lena/uk/">
 <link rel="alternate" hreflang="de" href="https://lorenzolabs.github.io/battery-for-lena/de/">
 <style>
-  body { margin: 0; background: #fff; color: #111; font: 18px/1.55 Georgia, "Times New Roman", serif; }
-  main { max-width: 34rem; margin: 0 auto; padding: 1.2rem 1.1rem 4rem; }
-  nav { font-size: .9rem; margin: 0 0 1.6rem; }
+  :root { --encre: #151515; --papier: #faf7f2; --doux: #6b6660; --filet: #d9d3c9; --accent: #c2410c; }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--papier); color: var(--encre); font: 18px/1.55 Georgia, "Times New Roman", serif; }
+  main { max-width: 42rem; margin: 0 auto; padding: 1.1rem 1.1rem 4rem; }
+  nav { font: .85rem/1.4 -apple-system, "Segoe UI", Helvetica, Arial, sans-serif; margin: 0 0 1.8rem; }
   nav a, nav strong { margin-right: 1rem; white-space: nowrap; }
-  h1 { font-size: 1.7rem; line-height: 1.2; margin: 0 0 1.2rem; }
-  h2 { font-size: 1.1rem; margin: 2.2rem 0 .5rem; }
+  h1 { font-size: clamp(2rem, 7vw, 3rem); line-height: 1.08; letter-spacing: -.01em; margin: 0 0 1rem; }
+  .chapo { font-size: 1.2rem; line-height: 1.45; margin: 0 0 1.6rem; }
+  h2 { font-size: 1.25rem; margin: 2.8rem 0 .7rem; }
   img { width: 100%; height: auto; display: block; }
-  figure { margin: 0 0 1.4rem; }
-  figcaption, .small { font-size: .85rem; color: #555; margin-top: .4rem; }
-  ul { padding-left: 1.2rem; margin: .4rem 0; }
-  li { margin: .25rem 0; }
-  a { color: #111; }
-  .give { display: inline-block; margin: 1.2rem 0 .3rem; padding: .7rem 1.3rem; border: 2px solid #111; font-weight: bold; text-decoration: none; }
-  .todo { color: #777; }
-  hr { border: 0; border-top: 1px solid #ccc; margin: 2.4rem 0 1.4rem; }
+  figure { margin: 0; }
+  figcaption, .small { font-size: .85rem; line-height: 1.45; color: var(--doux); margin-top: .5rem; }
+  a { color: var(--encre); }
+  .compteur { border: 2px solid var(--encre); padding: 1.1rem 1.1rem 1.2rem; background: #fff; }
+  .total { font: 700 2rem/1.1 -apple-system, "Segoe UI", Helvetica, Arial, sans-serif; margin: 0; }
+  .total span { font-size: .85rem; font-weight: 400; color: var(--doux); margin-left: .5rem; }
+  .barre { height: 14px; background: #ece7df; margin: .8rem 0 1rem; }
+  .barre i { display: block; height: 100%; background: var(--accent); min-width: 3px; }
+  .boutons { display: flex; flex-wrap: wrap; gap: .6rem; }
+  .give { display: inline-block; padding: .8rem 1.2rem; font: 700 1rem/1.2 -apple-system, "Segoe UI", Helvetica, Arial, sans-serif; text-decoration: none; border: 2px solid var(--encre); background: var(--encre); color: #fff; }
+  .give.autre { background: transparent; color: var(--encre); }
+  .duo { display: grid; grid-template-columns: 1fr; gap: 1.4rem; margin: 2.2rem 0 1.8rem; }
+  .duo .batterie img { background: #f1eee8; }
+  .duo figure + figure img { max-height: 24rem; object-fit: cover; object-position: center 40%; }
+  @media (max-width: 33.99rem) { .total span { display: block; margin: .35rem 0 0; } .give { flex: 1 1 100%; text-align: center; } }
+  @media (min-width: 34rem) { .duo { grid-template-columns: 1.25fr 1fr; align-items: start; } .duo figure + figure img { max-height: none; } }
+  table { width: 100%; border-collapse: collapse; margin: .4rem 0 1rem; }
+  td { padding: .55rem 0; border-bottom: 1px solid var(--filet); vertical-align: top; }
+  td:last-child { text-align: right; white-space: nowrap; font-weight: 700; padding-left: 1rem; }
+  tr.cle td { border-bottom: 2px solid var(--encre); }
+  tr.cle td:last-child { color: var(--accent); }
+  ol { list-style: none; padding: 0; margin: .4rem 0; border-left: 2px solid var(--filet); }
+  ol li { position: relative; padding: 0 0 .8rem 1.1rem; }
+  ol li::before { content: ""; position: absolute; left: -7px; top: .5em; width: 12px; height: 12px; border-radius: 50%; background: var(--papier); border: 2px solid var(--filet); }
+  ol li.fait::before { background: var(--encre); border-color: var(--encre); }
+  .todo { color: var(--doux); }
+  .large { margin: 2.6rem 0 0; }
+  hr { border: 0; border-top: 1px solid var(--filet); margin: 2.6rem 0 1.2rem; }
 </style>
 </head>
 <body>
@@ -35,38 +58,55 @@
   <nav><a href="../" lang="en" hreflang="en">English</a><a href="../fr/" lang="fr" hreflang="fr">Français</a><strong aria-current="page">Українська</strong><a href="../de/" lang="de" hreflang="de">Deutsch</a></nav>
 
   <h1>Зарядна станція для майстерні Лени в Одесі</h1>
+  <p class="chapo">В Одесі знову відключають світло. Я купив своїй подрузі Лені зарядну станцію для її ювелірної майстерні і збираю 279&nbsp;€, щоб покрити частину її вартості.</p>
 
-  <figure>
-    <img src="../lena-workshop.jpg" alt="Лена сидить біля робочого столу у своїй ювелірній майстерні в Одесі">
-    <figcaption>Лена у своїй майстерні, Одеса, червень 2026 року. Це зображення з 3D-скану, який я там зробив.</figcaption>
-  </figure>
-
-  <p>Ми з Леною друзі. Вона вручну робить прикраси в Одесі, і саме вона зробила мою каблучку. Я познайомився з нею там у червні 2026 року.</p>
-
-  <p>Цієї зими в Одесі знову відключають світло. Без електрики вона не може працювати. Тому я купив їй зарядну станцію для майстерні і збираю гроші, щоб покрити частину її вартості.</p>
-
-  <h2>Цифри</h2>
-  <ul>
-    <li>Станція коштувала 479&nbsp;€. Це BLUETTI Elite 100 V2 (1024 Вт·год), куплена 26 листопада 2026 року.</li>
-    <li>Лена платить 200&nbsp;€.</li>
-    <li>Я збираю решту, 279&nbsp;€. Якщо 28 людей дадуть по 10&nbsp;€, суму зібрано.</li>
-    <li>Доставку з Берліна до Одеси я оплачую сам.</li>
-  </ul>
-  <p>Якщо надійде більше ніж 279&nbsp;€, Лена заплатить менше. Збір триває до неділі, 13 грудня, або доки не набереться потрібна сума.</p>
-
-  <a class="give" href="https://paypal.me/lorenzocarly1">Переказати через PayPal</a>
+  <div class="compteur">
+    <p class="total">0&nbsp;€ із 279&nbsp;€<span>оновлено 30 листопада 2026 року</span></p>
+    <div class="barre" role="img" aria-label="0&nbsp;€ із 279&nbsp;€"><i style="width:0.0%"></i></div>
+    <div class="boutons">
+      <a class="give" href="https://paypal.me/lorenzocarly1/10EUR">Переказати 10&nbsp;€ через PayPal</a>
+      <a class="give autre" href="https://paypal.me/lorenzocarly1">Інша сума</a>
+    </div>
+  </div>
   <p class="small">Це подарунок між людьми, без податкової квитанції. Якщо PayPal запитає, оберіть «друзям і родині».</p>
 
-  <h2>Як справи зараз</h2>
-  <p><strong>0&nbsp;€ із 279&nbsp;€</strong> <span class="small">(оновлено 30 листопада 2026 року)</span></p>
-  <ul>
-    <li>26 листопада: куплено. <span class="todo">Рахунок додам.</span></li>
-    <li>28 листопада: відправлено мені до Берліна.</li>
+  <div class="duo">
+    <figure class="batterie">
+      <img src="../battery.jpg" alt="Сіра портативна зарядна станція з двома розетками та невеликим екраном">
+      <figcaption>Зарядна станція BLUETTI Elite 100 V2 (1024 Вт·год). Вона заряджається, коли є світло, і живить інструменти під час відключень.</figcaption>
+    </figure>
+    <figure>
+      <img src="../lena-at-work.jpg" alt="Лена за робочим столом з бормашиною в руках">
+      <figcaption>Лена за роботою у своїй майстерні, Одеса, червень 2026 року.</figcaption>
+    </figure>
+  </div>
+
+  <p>Ми з Леною друзі. Вона вручну робить прикраси в Одесі, і саме вона зробила мою каблучку. Я познайомився з нею там у червні 2026 року.</p>
+  <p>Без електрики вона не може працювати. Станцію вже куплено, тож вона поїде до Одеси незалежно від того, скільки вдасться зібрати.</p>
+
+  <h2>Цифри</h2>
+  <table>
+    <tr><td>Зарядна станція</td><td>479&nbsp;€</td></tr>
+    <tr><td>Платить Лена</td><td>200&nbsp;€</td></tr>
+    <tr class="cle"><td>Я збираю</td><td>279&nbsp;€</td></tr>
+    <tr><td>Доставка з Берліна до Одеси</td><td>оплачую я</td></tr>
+  </table>
+  <p>Якщо надійде більше ніж 279&nbsp;€, Лена заплатить менше. Збір триває до неділі, 13 грудня, або доки не набереться потрібна сума. Достатньо 28 людей по 10&nbsp;€.</p>
+
+  <h2>Де зараз станція</h2>
+  <ol>
+    <li class="fait">26 листопада: куплено. <span class="todo">Рахунок додам.</span></li>
+    <li class="fait">28 листопада: відправлено мені до Берліна.</li>
     <li class="todo">Прибуття до Берліна.</li>
     <li class="todo">Відправлення до Одеси Новою поштою.</li>
     <li class="todo">Прибуття до Лени.</li>
     <li class="todo">Працює в майстерні, з фото.</li>
-  </ul>
+  </ol>
+
+  <figure class="large">
+    <img src="../lena-workshop.jpg" alt="Лена сидить біля робочого столу у своїй ювелірній майстерні в Одесі">
+    <figcaption>Майстерня Лени, Одеса, червень 2026 року. Це зображення з 3D-скану, який я там зробив.</figcaption>
+  </figure>
 
   <h2>Роботи Лени</h2>
   <p><a href="https://www.instagram.com/temple.of.metal/">@temple.of.metal</a> в Instagram.</p>

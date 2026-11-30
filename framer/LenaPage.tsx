@@ -1,7 +1,8 @@
 import * as React from "react"
 import { forwardRef, type ComponentType } from "react"
 
-// Fundraiser page for Lena's battery: /lena, /fr/lena, /uk/lena, /de/lena.
+// Fundraiser page for Lena's battery: /lena, /fr/lena, /ua/lena, /de/lena.
+// The Ukrainian page lives at /ua/ because readers take "uk" for the United Kingdom; its language code stays "uk".
 // The numbers come from status.json in the public repo LorenzoLabs/battery-for-lena,
 // so the counter changes without republishing the site. The values below are the
 // fallback shown before the file loads, or if it does not load.
@@ -28,7 +29,7 @@ const LENA_CLOSE = Date.parse("2026-12-14T00:00:00+01:00")
 const LENA_PATHS = [
     ["en", "English", "/lena"],
     ["fr", "Français", "/fr/lena"],
-    ["uk", "Українська", "/uk/lena"],
+    ["uk", "Українська", "/ua/lena"],
     ["de", "Deutsch", "/de/lena"],
 ]
 const LENA_MONTHS = {

@@ -67,6 +67,8 @@ const LENA_T = {
         capWork: "Lena at work in her workshop in Odesa. A frame from a video she filmed herself.",
         p1: "Lena is a friend. She makes jewellery by hand in Odesa, and she made my ring. I met her there in June 2026.",
         p2: "Without electricity she cannot work. The battery is already bought, so it leaves for Odesa whatever this collection brings in.",
+        hDraw: "The draw",
+        draw: "Lena is giving away one of her rings. Everyone who gives, or shares my Instagram post, by Sunday 13 December is in the draw. I draw the name on 14 December.",
         hNumbers: "The numbers",
         rows: [
             ["The battery", "479 €"],
@@ -74,7 +76,7 @@ const LENA_T = {
             ["I am collecting", "279 €"],
             ["Shipping from Berlin to Odesa", "I pay it"],
         ],
-        rule: "If more than 279 € comes in, Lena pays less. The collection closes on Sunday 13 December, or as soon as the amount is reached. 28 people at 10 € cover it.",
+        rule: "If more than 279 € comes in, Lena pays less. The collection closes on Sunday 13 December. 28 people at 10 € cover it.",
         hSteps: "Where the battery is",
         steps: [
             "26 November: bought.",
@@ -110,6 +112,8 @@ const LENA_T = {
         capWork: "Lena au travail dans son atelier, à Odesa. Image d'une vidéo qu'elle a filmée elle-même.",
         p1: "Lena est une amie. Elle fabrique des bijoux à la main à Odesa, et elle a fait ma bague. Je l'ai rencontrée là-bas en juin 2026.",
         p2: "Sans électricité, elle ne peut pas travailler. La batterie est déjà achetée : elle partira pour Odesa quel que soit le résultat de la collecte.",
+        hDraw: "Le tirage au sort",
+        draw: "Lena offre une de ses bagues. Toutes les personnes qui donnent, ou qui repartagent mon post Instagram, d'ici le dimanche 13 décembre participent au tirage. Je tire le nom au sort le 14 décembre.",
         hNumbers: "Les chiffres",
         rows: [
             ["La batterie", "479 €"],
@@ -117,7 +121,7 @@ const LENA_T = {
             ["Je collecte", "279 €"],
             ["Envoi de Berlin à Odesa", "à ma charge"],
         ],
-        rule: "Si la collecte dépasse 279 €, Lena paie moins. Elle se termine le dimanche 13 décembre, ou dès que le montant est atteint. 28 personnes à 10 € suffisent.",
+        rule: "Si la collecte dépasse 279 €, Lena paie moins. Elle se termine le dimanche 13 décembre. 28 personnes à 10 € suffisent.",
         hSteps: "Où en est la batterie",
         steps: [
             "26 novembre : achetée.",
@@ -153,6 +157,8 @@ const LENA_T = {
         capWork: "Лена за роботою у своїй майстерні в Одесі. Кадр із відео, яке вона зняла сама.",
         p1: "Ми з Леною друзі. Вона вручну робить прикраси в Одесі, і саме вона зробила мою каблучку. Я познайомився з нею там у червні 2026 року.",
         p2: "Без електрики вона не може працювати. Станцію вже куплено, тож вона поїде до Одеси незалежно від того, скільки вдасться зібрати.",
+        hDraw: "Розіграш",
+        draw: "Лена дарує одну зі своїх каблучок. У розіграші беруть участь усі, хто до неділі, 13 грудня, зробить внесок або поширить мій допис в Instagram. Ім'я переможця я визначу 14 грудня.",
         hNumbers: "Цифри",
         rows: [
             ["Зарядна станція", "479 €"],
@@ -160,7 +166,7 @@ const LENA_T = {
             ["Я збираю", "279 €"],
             ["Доставка з Берліна до Одеси", "оплачую я"],
         ],
-        rule: "Якщо надійде більше ніж 279 €, Лена заплатить менше. Збір триває до неділі, 13 грудня, або доки не набереться потрібна сума. Достатньо 28 людей по 10 €.",
+        rule: "Якщо надійде більше ніж 279 €, Лена заплатить менше. Збір триває до неділі, 13 грудня. Достатньо 28 людей по 10 €.",
         hSteps: "Де зараз станція",
         steps: [
             "26 листопада: куплено.",
@@ -196,6 +202,8 @@ const LENA_T = {
         capWork: "Lena bei der Arbeit in ihrer Werkstatt in Odesa. Standbild aus einem Video, das sie selbst gedreht hat.",
         p1: "Lena ist eine Freundin. Sie fertigt in Odesa Schmuck von Hand und hat meinen Ring gemacht. Ich habe sie dort im Juni 2026 kennengelernt.",
         p2: "Ohne Strom kann sie nicht arbeiten. Die Batterie ist schon gekauft und geht nach Odesa, egal wie viel zusammenkommt.",
+        hDraw: "Die Verlosung",
+        draw: "Lena verlost einen ihrer Ringe. Wer bis Sonntag, 13. Dezember, etwas gibt oder meinen Instagram-Post teilt, nimmt teil. Am 14. Dezember ziehe ich den Namen.",
         hNumbers: "Die Zahlen",
         rows: [
             ["Die Batterie", "479 €"],
@@ -203,7 +211,7 @@ const LENA_T = {
             ["Ich sammle", "279 €"],
             ["Versand von Berlin nach Odesa", "zahle ich"],
         ],
-        rule: "Kommt mehr als 279 € zusammen, zahlt Lena weniger. Die Sammlung endet am Sonntag, 13. Dezember, oder sobald der Betrag erreicht ist. 28 Menschen mit je 10 € reichen.",
+        rule: "Kommt mehr als 279 € zusammen, zahlt Lena weniger. Die Sammlung endet am Sonntag, 13. Dezember. 28 Menschen mit je 10 € reichen.",
         hSteps: "Wo die Batterie gerade ist",
         steps: [
             "26. November: gekauft.",
@@ -260,6 +268,9 @@ const LENA_CSS = `
 .lena figcaption{font-size:14px;line-height:1.5;opacity:.7}
 .lena-battery{border-radius:24px;border:1px solid var(--line);background:radial-gradient(120% 90% at 50% 32%,#2b2b2b 0%,#0e0e0e 72%);padding:clamp(22px,3vw,38px);display:flex;flex-direction:column;justify-content:space-between;gap:22px}
 .lena-battery img{display:block;width:min(100%,430px);height:auto;margin:6px auto 0;filter:drop-shadow(0 28px 34px rgba(0,0,0,.65))}
+.lena-draw{margin-top:24px;border:1px solid rgba(255,98,0,.6);border-radius:24px;padding:clamp(22px,3vw,38px)}
+.lena .lena-draw h2{color:var(--o);opacity:1}
+.lena-draw p{font-family:var(--hf);font-size:clamp(20px,2.2vw,28px);line-height:1.25;letter-spacing:calc(var(--ht) * .6);margin:0;max-width:34em;text-wrap:pretty}
 .lena-story{display:grid;grid-template-columns:1fr;gap:30px;margin:clamp(60px,9vw,120px) 0;align-items:center}
 .lena-portrait img{display:block;width:100%;max-width:300px;height:auto;border-radius:18px;margin:0 0 12px}
 .lena-big{font-family:var(--hf);font-size:clamp(25px,3.1vw,42px);line-height:1.17;letter-spacing:calc(var(--ht) * .7);margin:0 0 .75em;text-wrap:pretty}
@@ -396,6 +407,7 @@ function LenaPage({ lang }) {
                     h("figcaption", null, t.capBattery)
                 )
             ),
+            h("div", { className: "lena-draw" }, h("h2", null, t.hDraw), h("p", null, t.draw)),
             h(
                 "div",
                 { className: "lena-story" },

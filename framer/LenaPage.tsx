@@ -58,7 +58,7 @@ const LENA_T = {
         of: (o) => "of " + o + " €",
         gifts: (n) => (n === 1 ? "1 gift so far" : n + " gifts so far"),
         updated: (d) => "updated on " + d,
-        give10: "Give 10 € on PayPal",
+        giveN: "Give {n} €",
         give: "Another amount",
         note: "A gift between people, with no tax receipt. If PayPal asks, choose \"friends and family\".",
         reached: "The amount is reached. Thank you.",
@@ -72,7 +72,7 @@ const LENA_T = {
         hDraw: "The draw",
         toMe: "PayPal sends the money to me, Lorenzo. I have already paid for the battery: your gift covers the part Lena cannot pay.",
         altRing: "The ring Lena is giving away: an oval green stone in an openwork metal setting, on a rusty rock",
-        draw: "Lena is giving away this ring, which she made. Everyone who gives, or shares my Instagram post, by Sunday 13 December is in the draw. I draw the name on 14 December.",
+        draw: "Lena is giving away this ring, which she made. Everyone who gives 10 € or more, or shares my Instagram post, by Sunday 13 December is in the draw. I draw the name on 14 December.",
         hNumbers: "The numbers",
         rows: [
             ["The battery", "479 €"],
@@ -105,7 +105,7 @@ const LENA_T = {
         of: (o) => "sur " + o + " €",
         gifts: (n) => (n === 1 ? "1 don reçu" : n + " dons reçus"),
         updated: (d) => "mis à jour le " + d,
-        give10: "Donner 10 € par PayPal",
+        giveN: "Donner {n} €",
         give: "Un autre montant",
         note: "Un don entre particuliers, sans reçu fiscal. Si PayPal vous le demande, choisissez « à un proche ».",
         reached: "Le montant est atteint. Merci.",
@@ -119,7 +119,7 @@ const LENA_T = {
         hDraw: "Le tirage au sort",
         toMe: "L'argent arrive sur mon compte PayPal, à moi, Lorenzo. J'ai déjà payé la batterie : votre don couvre la part que Lena ne peut pas payer.",
         altRing: "La bague offerte par Lena : une pierre verte ovale dans une monture ajourée, posée sur un rocher rouillé",
-        draw: "Lena offre cette bague, qu'elle a faite. Toutes les personnes qui donnent, ou qui repartagent mon post Instagram, d'ici le dimanche 13 décembre participent au tirage. Je tire le nom au sort le 14 décembre.",
+        draw: "Lena offre cette bague, qu'elle a faite. Toutes les personnes qui donnent 10 € ou plus, ou qui repartagent mon post Instagram, d'ici le dimanche 13 décembre participent au tirage. Je tire le nom au sort le 14 décembre.",
         hNumbers: "Les chiffres",
         rows: [
             ["La batterie", "479 €"],
@@ -152,7 +152,7 @@ const LENA_T = {
         of: (o) => "із " + o + " €",
         gifts: (n) => "внесків: " + n,
         updated: (d) => "оновлено " + d,
-        give10: "Переказати 10 € через PayPal",
+        giveN: "Переказати {n} €",
         give: "Інша сума",
         note: "Це подарунок між людьми, без податкової квитанції. Якщо PayPal запитає, оберіть «друзям і родині».",
         reached: "Суму зібрано. Дякую.",
@@ -166,7 +166,7 @@ const LENA_T = {
         hDraw: "Розіграш",
         toMe: "Гроші надходять на мій PayPal, тобто мені, Лоренцо. Я вже заплатив за станцію: ваш внесок покриває частину, яку Лена не може оплатити.",
         altRing: "Каблучка, яку дарує Лена: овальний зелений камінь в ажурній оправі на іржавому камені",
-        draw: "Лена дарує цю каблучку, яку зробила сама. У розіграші беруть участь усі, хто до неділі, 13 грудня, зробить внесок або поширить мій допис в Instagram. Ім'я переможця я визначу 14 грудня.",
+        draw: "Лена дарує цю каблучку, яку зробила сама. У розіграші беруть участь усі, хто до неділі, 13 грудня, зробить внесок від 10 € або поширить мій допис в Instagram. Ім'я переможця я визначу 14 грудня.",
         hNumbers: "Цифри",
         rows: [
             ["Зарядна станція", "479 €"],
@@ -199,7 +199,7 @@ const LENA_T = {
         of: (o) => "von " + o + " €",
         gifts: (n) => (n === 1 ? "1 Beitrag bisher" : n + " Beiträge bisher"),
         updated: (d) => "Stand: " + d,
-        give10: "10 € mit PayPal geben",
+        giveN: "{n} € geben",
         give: "Anderer Betrag",
         note: "Ein Geschenk unter Privatpersonen, ohne Spendenquittung. Falls PayPal fragt: „Freunde und Familie“ wählen.",
         reached: "Der Betrag ist erreicht. Danke.",
@@ -213,7 +213,7 @@ const LENA_T = {
         hDraw: "Die Verlosung",
         toMe: "Das Geld geht auf mein PayPal-Konto, also an mich, Lorenzo. Ich habe die Batterie schon bezahlt: Jeder Beitrag deckt den Teil, den Lena nicht zahlen kann.",
         altRing: "Der Ring, den Lena verlost: ein ovaler grüner Stein in einer durchbrochenen Fassung, auf einem rostigen Felsen",
-        draw: "Lena verlost diesen Ring, den sie selbst gemacht hat. Wer bis Sonntag, 13. Dezember, etwas gibt oder meinen Instagram-Post teilt, nimmt teil. Am 14. Dezember ziehe ich den Namen.",
+        draw: "Lena verlost diesen Ring, den sie selbst gemacht hat. Wer bis Sonntag, 13. Dezember, 10 € oder mehr gibt oder meinen Instagram-Post teilt, nimmt teil. Am 14. Dezember ziehe ich den Namen.",
         hNumbers: "Die Zahlen",
         rows: [
             ["Die Batterie", "479 €"],
@@ -409,7 +409,7 @@ function LenaPage({ lang }) {
                               h(
                                   "div",
                                   { className: "lena-btns" },
-                                  h("a", { className: "lena-btn", href: d.paypal + "/10EUR", target: "_blank", rel: "noopener" }, t.give10),
+                                  ...[10, 20, 30].map((n) => h("a", { key: n, className: "lena-btn", href: d.paypal + "/" + n + "EUR", target: "_blank", rel: "noopener" }, t.giveN.replace("{n}", String(n)))),
                                   h("a", { className: "lena-btn alt", href: d.paypal, target: "_blank", rel: "noopener" }, t.give)
                               ),
                               h("p", { className: "lena-note" }, t.note)

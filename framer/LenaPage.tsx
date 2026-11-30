@@ -475,3 +475,74 @@ export function withLenaPageUK(Component): ComponentType {
 export function withLenaPageDE(Component): ComponentType {
     return forwardRef((props: any, ref) => lenaWrap("de", props, ref))
 }
+
+// Fundraiser banner: a fixed strip above the site menu on the home and project pages, until 13 December.
+// The rule ".lenabar + div" moves the next sibling, the Nav instance, down by the height of the strip:
+// keep the frame "Fundraiser banner" right before Nav in the layer list of each page.
+// A visitor who closes it does not see it again in the same tab.
+const LENA_BAR = {
+    en: ["Fundraiser", "A battery for Lena in Odesa", "A battery for Lena's workshop in Odesa, until 13 December", "/lena", "Close"],
+    fr: ["Collecte", "Une batterie pour Lena à Odesa", "Une batterie pour l'atelier de Lena à Odesa, jusqu'au 13 décembre", "/fr/lena", "Fermer"],
+    de: ["Sammlung", "Eine Batterie für Lena in Odesa", "Eine Batterie für Lenas Werkstatt in Odesa, bis 13. Dezember", "/de/lena", "Schließen"],
+    uk: ["Збір", "Зарядна станція для Лени в Одесі", "Зарядна станція для майстерні Лени в Одесі, до 13 грудня", "/ua/lena", "Закрити"],
+}
+const LENA_BAR_CSS = `
+.lenabar{position:fixed;top:0;left:0;right:0;height:34px;z-index:11;display:flex;align-items:center;justify-content:center;padding:0 44px 0 16px;box-sizing:border-box;background:rgba(12,12,12,.86);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);border-bottom:1px solid rgba(250,245,234,.14);font-family:Satoshi,Inter,"Helvetica Neue",Arial,sans-serif;font-size:13px;line-height:1;color:#FAF5EA;white-space:nowrap}
+.lenabar[lang=uk]{font-family:Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+.lenabar + div{top:34px!important}
+.lenabar a{color:inherit;text-decoration:none;display:flex;align-items:center;gap:10px;min-width:0;height:100%}
+.lenabar a:hover .lenabar-t{text-decoration:underline;text-underline-offset:3px}
+.lenabar-tag{color:#FF6200;font-size:11px;font-weight:700;letter-spacing:.12em;text-transform:uppercase}
+.lenabar-t{overflow:hidden;text-overflow:ellipsis}
+.lenabar-long{display:none}
+.lenabar button{position:absolute;right:4px;top:0;width:36px;height:34px;border:0;background:none;color:inherit;opacity:.6;font-size:18px;line-height:1;cursor:pointer;padding:0}
+.lenabar button:hover{opacity:1}
+@media(min-width:700px){.lenabar-short{display:none}.lenabar-long{display:inline}}
+`
+function LenaBanner({ lang, innerRef }) {
+    const t = LENA_BAR[lang] || LENA_BAR.en
+    const [show, setShow] = React.useState(true)
+    React.useEffect(() => {
+        let off = Date.now() >= LENA_CLOSE
+        try {
+            off = off || window.sessionStorage.getItem("lenabar") === "closed"
+        } catch (e) {}
+        if (off) setShow(false)
+    }, [])
+    if (!show) return null
+    const close = () => {
+        try {
+            window.sessionStorage.setItem("lenabar", "closed")
+        } catch (e) {}
+        setShow(false)
+    }
+    return h(
+        "div",
+        { ref: innerRef, className: "lenabar", lang, role: "complementary", "aria-label": t[0] },
+        h("style", { dangerouslySetInnerHTML: { __html: LENA_BAR_CSS } }),
+        h(
+            "a",
+            { href: t[3] },
+            h("span", { className: "lenabar-tag" }, t[0]),
+            h(
+                "span",
+                { className: "lenabar-t" },
+                h("span", { className: "lenabar-short" }, t[1]),
+                h("span", { className: "lenabar-long" }, t[2])
+            )
+        ),
+        h("button", { type: "button", onClick: close, "aria-label": t[4] }, "×")
+    )
+}
+export function withLenaBanner(Component): ComponentType {
+    return forwardRef((props: any, ref) => h(LenaBanner, { lang: "en", innerRef: ref }))
+}
+export function withLenaBannerFR(Component): ComponentType {
+    return forwardRef((props: any, ref) => h(LenaBanner, { lang: "fr", innerRef: ref }))
+}
+export function withLenaBannerDE(Component): ComponentType {
+    return forwardRef((props: any, ref) => h(LenaBanner, { lang: "de", innerRef: ref }))
+}
+export function withLenaBannerUA(Component): ComponentType {
+    return forwardRef((props: any, ref) => h(LenaBanner, { lang: "uk", innerRef: ref }))
+}

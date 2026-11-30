@@ -52,7 +52,7 @@ const LENA_T = {
     en: {
         kicker: "Fundraiser, open until 13 December",
         title: "A battery for Lena's workshop in Odesa",
-        lead: "The power cuts are back in Odesa. I bought my friend Lena a battery for her jewellery workshop, and I am collecting 279 € to pay part of it back.",
+        lead: "The power cuts are back in Odesa. I bought my friend Lena a battery for her jewellery workshop. It cost 479 €: she pays 200 €, and I am collecting the other 279 €.",
         of: (o) => "of " + o + " €",
         gifts: (n) => (n === 1 ? "1 gift so far" : n + " gifts so far"),
         updated: (d) => "updated on " + d,
@@ -95,7 +95,7 @@ const LENA_T = {
     fr: {
         kicker: "Collecte ouverte jusqu'au 13 décembre",
         title: "Une batterie pour l'atelier de Lena à Odesa",
-        lead: "Les coupures de courant ont repris à Odesa. J'ai acheté à mon amie Lena une batterie pour son atelier de bijouterie, et je collecte 279 € pour en rembourser une partie.",
+        lead: "Les coupures de courant ont repris à Odesa. J'ai acheté à mon amie Lena une batterie pour son atelier de bijouterie. Elle a coûté 479 € : Lena en paie 200, et je collecte les 279 € qui restent.",
         of: (o) => "sur " + o + " €",
         gifts: (n) => (n === 1 ? "1 don reçu" : n + " dons reçus"),
         updated: (d) => "mis à jour le " + d,
@@ -138,7 +138,7 @@ const LENA_T = {
     uk: {
         kicker: "Збір триває до 13 грудня",
         title: "Зарядна станція для майстерні Лени в Одесі",
-        lead: "В Одесі знову відключають світло. Я купив своїй подрузі Лені зарядну станцію для її ювелірної майстерні і збираю 279 €, щоб покрити частину її вартості.",
+        lead: "В Одесі знову відключають світло. Я купив своїй подрузі Лені зарядну станцію для її ювелірної майстерні. Вона коштувала 479 €: Лена платить 200 €, а решту, 279 €, збираю я.",
         of: (o) => "із " + o + " €",
         gifts: (n) => "внесків: " + n,
         updated: (d) => "оновлено " + d,
@@ -181,7 +181,7 @@ const LENA_T = {
     de: {
         kicker: "Sammlung, offen bis 13. Dezember",
         title: "Eine Batterie für Lenas Werkstatt in Odesa",
-        lead: "In Odesa fällt wieder der Strom aus. Ich habe meiner Freundin Lena eine Batterie für ihre Schmuckwerkstatt gekauft und sammle 279 €, um einen Teil davon zu decken.",
+        lead: "In Odesa fällt wieder der Strom aus. Ich habe meiner Freundin Lena eine Batterie für ihre Schmuckwerkstatt gekauft. Sie hat 479 € gekostet: Lena zahlt 200 €, die übrigen 279 € sammle ich.",
         of: (o) => "von " + o + " €",
         gifts: (n) => (n === 1 ? "1 Beitrag bisher" : n + " Beiträge bisher"),
         updated: (d) => "Stand: " + d,

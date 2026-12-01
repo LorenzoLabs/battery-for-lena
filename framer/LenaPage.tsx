@@ -17,12 +17,13 @@ const IMG = {
     ring: LENA_IMG + "unF7YDcZbfrjd54892vUOpRJhQ.webp",
     parcel: LENA_IMG + "fr2VqPubVEJqCTaawMQSSJAcw.jpg",
 }
+// State on 1 December 2026, so the first paint (before status.json answers) already shows the box in Berlin.
 const DEFAULTS = {
-    collected: 0,
-    gifts: 0,
+    collected: 10,
+    gifts: 1,
     goal: 479,
-    updated: "2026-11-30",
-    stepsDone: 2,
+    updated: "2026-12-01",
+    stepsDone: 3,
     // PayPal.Me at its final address: paypal.me redirects twice, and only this address opens the PayPal app on phones.
     paypal: "https://www.paypal.com/paypalme/lorenzocarly1",
     // Revolut.me, added on 30 Nov for people without PayPal.

@@ -9,5 +9,6 @@
  "paypal": "https://www.paypal.com/paypalme/lorenzocarly1",
  "revolut": "https://revolut.me/lorenzg850",
  "invoice": "https://lorenzolabs.github.io/battery-for-lena/invoice.png",
- "shipping": "https://lorenzolabs.github.io/battery-for-lena/shipping.png"
+ "shipping": "https://lorenzolabs.github.io/battery-for-lena/shipping.png",
+ "arrival": "https://lorenzolabs.github.io/battery-for-lena/parcel.jpg"
 }

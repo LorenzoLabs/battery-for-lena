@@ -15,6 +15,7 @@ const IMG = {
     battery: LENA_IMG + "CTylo7SHhSprVAKCRioHkFtgpBc.webp",
     atWork: LENA_IMG + "jDfpet7SV8DzmgdB6dlkq7qRdQ.jpg",
     ring: LENA_IMG + "unF7YDcZbfrjd54892vUOpRJhQ.webp",
+    parcel: LENA_IMG + "fr2VqPubVEJqCTaawMQSSJAcw.jpg",
 }
 const DEFAULTS = {
     collected: 0,
@@ -28,6 +29,7 @@ const DEFAULTS = {
     revolut: "https://revolut.me/lorenzg850",
     invoice: DATA + "invoice.png",
     shipping: DATA + "shipping.png",
+    arrival: DATA + "parcel.jpg",
 }
 const LENA_CLOSE = Date.parse("2026-12-14T00:00:00+01:00")
 const LENA_PATHS = [
@@ -88,13 +90,16 @@ const LENA_T = {
         steps: [
             "26 November: bought.",
             "28 November: shipped to me in Berlin.",
-            "Arrives in Berlin.",
+            "1 December: arrived in Berlin.",
             "Leaves for Odesa with Nova Poshta.",
             "Arrives at Lena's.",
             "In use in the workshop, with a photo.",
         ],
         invoice: "Invoice",
         shipping: "Shipping notice",
+        photo: "Photo",
+        altParcel: "A cardboard box marked BLUETTI and Elite100 V2, with lithium battery labels, on a table",
+        capParcel: "The box at my place in Berlin, 1 December 2026.",
         altWorkshop: "Lena sitting next to her workbench, in her jewellery workshop in Odesa",
         capWorkshop: "Lena's workshop, Odesa, June 2026. The image comes from a 3D scan I made there.",
         hWork: "Lena's work",
@@ -136,13 +141,16 @@ const LENA_T = {
         steps: [
             "26 novembre : achetée.",
             "28 novembre : expédiée chez moi, à Berlin.",
-            "Arrivée à Berlin.",
+            "1er décembre : arrivée à Berlin.",
             "Départ pour Odesa avec Nova Poshta.",
             "Arrivée chez Lena.",
             "En service dans l'atelier, avec une photo.",
         ],
         invoice: "Facture",
         shipping: "Avis d'expédition",
+        photo: "Photo",
+        altParcel: "Un carton marqué BLUETTI et Elite100 V2, avec des étiquettes de batterie au lithium, posé sur une table",
+        capParcel: "Le carton chez moi à Berlin, le 1er décembre 2026.",
         altWorkshop: "Lena assise près de son établi, dans son atelier de bijouterie à Odesa",
         capWorkshop: "L'atelier de Lena, Odesa, juin 2026. L'image vient d'un scan 3D que j'ai fait sur place.",
         hWork: "Le travail de Lena",
@@ -184,13 +192,16 @@ const LENA_T = {
         steps: [
             "26 листопада: куплено.",
             "28 листопада: відправлено мені до Берліна.",
-            "Прибуття до Берліна.",
+            "1 грудня: доставлено до Берліна.",
             "Відправлення до Одеси Новою поштою.",
             "Прибуття до Лени.",
             "Працює в майстерні Лени: покажу фото.",
         ],
         invoice: "Рахунок",
         shipping: "Повідомлення про відправлення",
+        photo: "Фото",
+        altParcel: "Картонна коробка з написами BLUETTI та Elite100 V2 і позначками літієвої батареї, на столі",
+        capParcel: "Коробка в мене вдома в Берліні, 1 грудня 2026 року.",
         altWorkshop: "Лена сидить біля робочого столу у своїй ювелірній майстерні в Одесі",
         capWorkshop: "Майстерня Лени, Одеса, червень 2026 року. Це зображення з 3D-скану, який я там зробив.",
         hWork: "Роботи Лени",
@@ -232,13 +243,16 @@ const LENA_T = {
         steps: [
             "26. November: gekauft.",
             "28. November: an mich nach Berlin verschickt.",
-            "Ankunft in Berlin.",
+            "1. Dezember: in Berlin angekommen.",
             "Versand nach Odesa mit Nova Poshta.",
             "Ankunft bei Lena.",
             "In Lenas Werkstatt im Einsatz, mit Foto.",
         ],
         invoice: "Rechnung",
         shipping: "Versandbestätigung",
+        photo: "Foto",
+        altParcel: "Ein Karton mit der Aufschrift BLUETTI und Elite100 V2 und Warnhinweisen für Lithiumbatterien, auf einem Tisch",
+        capParcel: "Der Karton bei mir in Berlin, 1. Dezember 2026.",
         altWorkshop: "Lena sitzt neben ihrer Werkbank in ihrer Schmuckwerkstatt in Odesa",
         capWorkshop: "Lenas Werkstatt, Odesa, Juni 2026. Das Bild stammt aus einem 3D-Scan, den ich dort gemacht habe.",
         hWork: "Lenas Arbeit",
@@ -310,6 +324,8 @@ const LENA_CSS = `
 .lena-steps li.done::before{background:var(--o);border-color:var(--o)}
 .lena-steps li.todo{opacity:.5}
 .lena-steps a{margin-left:8px;font-size:15px;text-underline-offset:3px;white-space:nowrap}
+.lena .lena-parcel{margin:30px 0 0}
+.lena-parcel img{display:block;width:100%;max-width:300px;height:auto;border-radius:16px;margin:0 0 10px}
 .lena-end{margin-top:clamp(60px,9vw,120px);padding-top:30px;border-top:1px solid var(--line)}
 .lena-insta{font-family:var(--hf);font-size:clamp(30px,5.4vw,68px);letter-spacing:var(--ht);line-height:1.05;text-decoration:none;display:inline-block}
 .lena-insta span{color:var(--o)}
@@ -347,6 +363,7 @@ function LenaPage({ lang }) {
                     revolut: lenaSafe(j.revolut, ["https://revolut.me/"], DEFAULTS.revolut),
                     invoice: lenaSafe(j.invoice, [DATA], ""),
                     shipping: lenaSafe(j.shipping, [DATA], ""),
+                    arrival: lenaSafe(j.arrival, [DATA], ""),
                 })
             })
             .catch(() => {})
@@ -362,6 +379,7 @@ function LenaPage({ lang }) {
     const proof = [
         d.invoice ? [d.invoice, t.invoice] : null,
         d.shipping ? [d.shipping, t.shipping] : null,
+        d.arrival ? [d.arrival, t.photo] : null,
     ]
 
     return h(
@@ -474,7 +492,15 @@ function LenaPage({ lang }) {
                                 proof[i] ? h("a", { href: proof[i][0], target: "_blank", rel: "noopener" }, proof[i][1]) : null
                             )
                         )
-                    )
+                    ),
+                    d.stepsDone >= 3
+                        ? h(
+                              "figure",
+                              { className: "lena-parcel" },
+                              h("img", { src: IMG.parcel, alt: t.altParcel, width: 1200, height: 1600, loading: "lazy" }),
+                              h("figcaption", null, t.capParcel)
+                          )
+                        : null
                 )
             ),
             h(

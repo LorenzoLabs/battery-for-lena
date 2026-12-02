@@ -45,8 +45,27 @@ const LENA_MONTHS = {
     de: "Januar Februar März April Mai Juni Juli August September Oktober November Dezember",
     uk: "січня лютого березня квітня травня червня липня серпня вересня жовтня листопада грудня",
 }
+// "updated" can be a date ("2026-12-01") or a date and time with offset
+// ("2026-12-01T22:15:00+01:00"). A time is shown in the reader's own time zone.
+const LENA_LOCALE = { en: "en-GB", fr: "fr-FR", uk: "uk-UA", de: "de-DE" }
 function lenaDate(lang, iso) {
-    const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(iso || "")
+    let s = iso || ""
+    if (/^\d{4}-\d{2}-\d{2}T/.test(s)) {
+        const dt = new Date(s)
+        if (!isNaN(dt.getTime())) {
+            try {
+                return new Intl.DateTimeFormat(LENA_LOCALE[lang] || "en-GB", {
+                    day: "numeric",
+                    month: "long",
+                    hour: "2-digit",
+                    minute: "2-digit",
+                    timeZoneName: "short",
+                }).format(dt)
+            } catch (e) {}
+        }
+        s = s.slice(0, 10)
+    }
+    const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(s)
     if (!m) return ""
     const day = Number(m[3])
     const month = LENA_MONTHS[lang].split(" ")[Number(m[2]) - 1]
@@ -350,7 +369,7 @@ function LenaPage({ lang }) {
     React.useEffect(() => {
         setClosed(Date.now() >= LENA_CLOSE)
         let alive = true
-        fetch(DATA + "status.json")
+        fetch(DATA + "status.json?t=" + Date.now(), { cache: "no-store" })
             .then((r) => (r.ok ? r.json() : null))
             .then((j) => {
                 if (!alive || !j || typeof j.collected !== "number") return

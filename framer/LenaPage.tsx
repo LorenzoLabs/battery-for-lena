@@ -19,8 +19,8 @@ const IMG = {
 }
 // State on 1 December 2026, so the first paint (before status.json answers) already shows the box in Berlin.
 const DEFAULTS = {
-    collected: 120,
-    gifts: 7,
+    collected: 158,
+    gifts: 9,
     goal: 479,
     updated: "2026-12-01",
     stepsDone: 3,

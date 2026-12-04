@@ -19,11 +19,11 @@ const IMG = {
 }
 // State on 1 December 2026, so the first paint (before status.json answers) already shows the box in Berlin.
 const DEFAULTS = {
-    collected: 226.2,
-    gifts: 12,
+    collected: 306,
+    gifts: 17,
     goal: 479,
     updated: "2026-12-01",
-    stepsDone: 3,
+    stepsDone: 4,
     // PayPal.Me at its final address: paypal.me redirects twice, and only this address opens the PayPal app on phones.
     paypal: "https://www.paypal.com/paypalme/lorenzocarly1",
     // Revolut.me, added on 30 Nov for people without PayPal.
@@ -111,7 +111,7 @@ const LENA_T = {
             "26 November: bought.",
             "28 November: shipped to me in Berlin.",
             "1 December: arrived in Berlin.",
-            "Leaves for Odesa with Nova Poshta.",
+            "3 December: sent to Odesa with Nova Poshta, due 8 December.",
             "Arrives at Lena's.",
             "In use in the workshop, with a photo.",
         ],
@@ -162,7 +162,7 @@ const LENA_T = {
             "26 novembre : achetée.",
             "28 novembre : expédiée chez moi, à Berlin.",
             "1er décembre : arrivée à Berlin.",
-            "Départ pour Odesa avec Nova Poshta.",
+            "3 décembre : envoyée à Odesa avec Nova Poshta, arrivée prévue le 8 décembre.",
             "Arrivée chez Lena.",
             "En service dans l'atelier, avec une photo.",
         ],
@@ -213,7 +213,7 @@ const LENA_T = {
             "26 листопада: куплено.",
             "28 листопада: відправлено мені до Берліна.",
             "1 грудня: доставлено до Берліна.",
-            "Відправлення до Одеси Новою поштою.",
+            "3 грудня: відправлено до Одеси Новою поштою, прибуття 8 грудня.",
             "Прибуття до Лени.",
             "Працює в майстерні Лени: покажу фото.",
         ],
@@ -264,7 +264,7 @@ const LENA_T = {
             "26. November: gekauft.",
             "28. November: an mich nach Berlin verschickt.",
             "1. Dezember: in Berlin angekommen.",
-            "Versand nach Odesa mit Nova Poshta.",
+            "3. Dezember: mit Nova Poshta nach Odesa verschickt, Ankunft am 8. Dezember.",
             "Ankunft bei Lena.",
             "In Lenas Werkstatt im Einsatz, mit Foto.",
         ],

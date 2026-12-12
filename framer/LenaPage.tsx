@@ -23,7 +23,7 @@ const DEFAULTS = {
     gifts: 23,
     goal: 479,
     updated: "2026-12-01",
-    stepsDone: 4,
+    stepsDone: 5,
     // PayPal.Me at its final address: paypal.me redirects twice, and only this address opens the PayPal app on phones.
     paypal: "https://www.paypal.com/paypalme/lorenzocarly1",
     // Revolut.me, added on 30 Nov for people without PayPal.

@@ -105,7 +105,7 @@ const LENA_T = {
             ["Lena pays", "what is missing"],
             ["Shipping from Berlin to Odesa", "I pay it"],
         ],
-        rule: "Every gift lowers what Lena pays. At 479 €, she pays nothing. The collection closes on Sunday 13 December. 48 people at 10 € cover it.",
+        rule: "Every gift lowers what Lena pays. At 479 €, she pays nothing. The collection closes on Sunday 13 December. 48 people at 10 € cover it. If the collection goes past 479 €, the extra pays back the shipping (40 €) and the Instagram ads (20 €) I paid for.",
         hSteps: "Where the battery is",
         steps: [
             "26 November: bought.",
@@ -156,7 +156,7 @@ const LENA_T = {
             ["Lena paie", "ce qui manque"],
             ["Envoi de Berlin à Odesa", "à ma charge"],
         ],
-        rule: "Chaque don réduit ce que Lena paie. À 479 €, elle ne paie rien. La collecte se termine le dimanche 13 décembre. 48 personnes à 10 € suffisent.",
+        rule: "Chaque don réduit ce que Lena paie. À 479 €, elle ne paie rien. La collecte se termine le dimanche 13 décembre. 48 personnes à 10 € suffisent. Si la collecte dépasse 479 €, le surplus me rembourse l'envoi (40 €) et la pub Instagram (20 €) que j'ai payés.",
         hSteps: "Où en est la batterie",
         steps: [
             "26 novembre : achetée.",
@@ -207,7 +207,7 @@ const LENA_T = {
             ["Платить Лена", "те, чого бракує"],
             ["Доставка з Берліна до Одеси", "оплачую я"],
         ],
-        rule: "Кожен внесок зменшує суму, яку платить Лена. Якщо зберемо 479 €, вона нічого не платитиме. Збір триває до неділі, 13 грудня. Достатньо 48 людей по 10 €.",
+        rule: "Кожен внесок зменшує суму, яку платить Лена. Якщо зберемо 479 €, вона нічого не платитиме. Збір триває до неділі, 13 грудня. Достатньо 48 людей по 10 €. Якщо зберемо більше ніж 479 €, надлишок покриє доставку (40 €) і рекламу в Instagram (20 €), які я оплатив.",
         hSteps: "Де зараз станція",
         steps: [
             "26 листопада: куплено.",
@@ -258,7 +258,7 @@ const LENA_T = {
             ["Lena zahlt", "was fehlt"],
             ["Versand von Berlin nach Odesa", "zahle ich"],
         ],
-        rule: "Jeder Beitrag senkt den Betrag, den Lena zahlt. Bei 479 € zahlt sie nichts. Die Spendenaktion endet am Sonntag, 13. Dezember. 48 Menschen mit je 10 € reichen.",
+        rule: "Jeder Beitrag senkt den Betrag, den Lena zahlt. Bei 479 € zahlt sie nichts. Die Spendenaktion endet am Sonntag, 13. Dezember. 48 Menschen mit je 10 € reichen. Kommt mehr als 479 € zusammen, deckt der Überschuss den Versand (40 €) und die Instagram-Werbung (20 €), die ich bezahlt habe.",
         hSteps: "Wo die Batterie gerade ist",
         steps: [
             "26. November: gekauft.",
